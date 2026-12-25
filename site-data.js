@@ -48,7 +48,13 @@ window.SITE_DATA = {
         "📝 押一付一"
       ],
       "emoji": "🏠",
-      "photo": ""
+      "photo": "",
+      "photos": [
+        "media/p1798181991479-2134-0-0.jpg",
+        "media/p1798181995272-9878-0-1.jpg",
+        "media/p1798181998719-5369-0-2.jpg"
+      ],
+      "video": ""
     },
     {
       "title": "两室一厅 · 白领首选",
@@ -61,7 +67,9 @@ window.SITE_DATA = {
         "🌅 采光极佳"
       ],
       "emoji": "🛋️",
-      "photo": ""
+      "photo": "",
+      "photos": [],
+      "video": ""
     },
     {
       "title": "单室套 · 拎包入住",
@@ -74,7 +82,9 @@ window.SITE_DATA = {
         "🧺 含洗衣机"
       ],
       "emoji": "🪟",
-      "photo": ""
+      "photo": "",
+      "photos": [],
+      "video": ""
     },
     {
       "title": "两室两厅 · 近软件谷",
@@ -87,7 +97,9 @@ window.SITE_DATA = {
         "🅿️ 好停车"
       ],
       "emoji": "🌇",
-      "photo": ""
+      "photo": "",
+      "photos": [],
+      "video": ""
     }
   ],
   "reviews": [
