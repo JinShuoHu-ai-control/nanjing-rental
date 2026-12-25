@@ -234,6 +234,14 @@ button{font-family:inherit}
     <section class="panel" id="panel-publish">
       <h2>发布与备份</h2>
 
+      <div class="card-box" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+        <div style="min-width:200px;flex:1">
+          <h3 style="margin:0">🌐 查看官网</h3>
+          <p style="margin:4px 0 0">点这里打开最新版（自动带上最新时间戳，跳过缓存）。发给客户请用固定链接、不带参数。</p>
+        </div>
+        <a class="btn primary" id="btnViewSite" target="_blank" rel="noopener">打开官网最新版 ↗</a>
+      </div>
+
       <div class="card-box">
         <h3>✅ 方式一：一键发布（推荐，配置一次即可）</h3>
         <p>配置好 GitHub 发布令牌后，每次改完点顶部「🚀 发布到网站」，约 1 分钟后线上自动更新。</p>
@@ -903,6 +911,7 @@ button{font-family:inherit}
         saveDraft();
         renderListingsEditor();
         pushPreview();
+        refreshSiteLink();
         log('✅ ' + new Date().toLocaleTimeString() + ' 发布成功！约 1 分钟后线上生效。');
         toast('✅ 已发布！约 1 分钟后线上生效');
       });
@@ -954,6 +963,10 @@ button{font-family:inherit}
   // ============================================================
   //  初始化
   // ============================================================
+  function refreshSiteLink() {
+    var a = $('btnViewSite');
+    if (a) a.href = 'index.html?t=' + Date.now();
+  }
   function initAll() {
     initBasic();
     renderStatsEditor();
@@ -963,6 +976,7 @@ button{font-family:inherit}
     initContact();
     refreshTokenState();
     updateAvatarPrev();
+    refreshSiteLink();
     $('saveState').textContent = draftLoaded ? '已载入上次草稿' : '已载入线上版本';
   }
 
