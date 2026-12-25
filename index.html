@@ -146,7 +146,8 @@ body::after{
 .fc-2{right:0;top:170px;animation-delay:1.4s}
 .fc-3{left:6px;bottom:6px;animation-delay:2.2s}
 @keyframes floaty{from{transform:translateY(-6px)}to{transform:translateY(8px)}}
-@media (max-width:420px){.fc-2{display:none}}
+/* 手机竖屏空间窄，装饰气泡会压到按钮/文字上 → 小屏隐藏，宽屏保留 */
+@media (max-width:640px){.float-chip{display:none}}
 
 /* ---------- 通用小节 ---------- */
 section{padding:64px 0 8px}
