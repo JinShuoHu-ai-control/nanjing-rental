@@ -71,6 +71,17 @@ button{font-family:inherit}
 .photo-thumb{width:132px;height:84px;border-radius:10px;background-size:cover;background-position:center;flex:none;display:grid;place-items:center;font-size:30px;border:1px solid var(--line)}
 .photo-thumb.ph-empty{background:linear-gradient(135deg,#e9e4ff,#dff3fb)}
 .file-btn{cursor:pointer;position:relative;overflow:hidden}
+.photos-grid{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start;margin-bottom:12px}
+.ph-item{position:relative;width:96px;height:64px;border-radius:8px;overflow:hidden;border:1px solid var(--line);background:#eef0fb}
+.ph-item img{width:100%;height:100%;object-fit:cover;display:block}
+.ph-x{position:absolute;top:2px;right:2px;width:18px;height:18px;border-radius:50%;border:none;background:rgba(0,0,0,.55);color:#fff;font-size:12px;line-height:18px;cursor:pointer;padding:0;text-align:center}
+.ph-main{position:absolute;left:0;bottom:0;font-size:10px;background:rgba(0,0,0,.55);color:#fff;padding:1px 6px;border-radius:0 8px 0 0}
+.ph-set{position:absolute;left:0;bottom:0;font-size:10px;border:none;background:rgba(20,20,50,.6);color:#fff;padding:1px 6px;cursor:pointer}
+.ph-add{width:96px;height:64px;border-radius:8px;border:1px dashed rgba(30,30,70,.28);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:16px;color:var(--ink2);cursor:pointer;background:#fff}
+.ph-add-t{font-size:11px;color:var(--ink3)}
+.video-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding-top:12px;border-top:1px dashed rgba(30,30,70,.12)}
+.video-preview{width:132px;height:84px;border-radius:10px;overflow:hidden;border:1px solid var(--line);flex:none;background:#000}
+.video-preview video{width:100%;height:100%;object-fit:cover;display:block}
 .avatar-row,.qr-row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
 .avatar-prev{width:72px;height:72px;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 30% 25%,#ece9ff,#dcd7f9 70%);color:#5b4bc4;border:1px solid var(--line);display:grid;place-items:center;font-size:26px;font-weight:800;flex:none}
 .avatar-prev img{width:100%;height:100%;object-fit:cover}
@@ -312,6 +323,13 @@ button{font-family:inherit}
   state.reviews = state.reviews || [];
   state.faqs = state.faqs || [];
   state.cycleAreas = state.cycleAreas || [];
+  var pendingVideos = {};
+  state.listings.forEach(function (L) {
+    if (!Array.isArray(L.photos)) L.photos = [];
+    if (L.photo) { if (!L.photos.length) L.photos.push(L.photo); delete L.photo; }
+    if (typeof L.video !== 'string') L.video = '';
+    if (L.video.indexOf('blob:') === 0) L.video = '';
+  });
 
   // ---------------- 轻提示 ----------------
   var toastTimer = null;
@@ -463,22 +481,35 @@ button{font-family:inherit}
 
   // ---------------- 房源 ----------------
   function listingEditorHtml(L, i, n) {
-    var thumb = L.photo
-      ? '<div class="photo-thumb" style="background-image:url(\'' + L.photo + '\')"></div>'
-      : '<div class="photo-thumb ph-empty">' + escHtml(L.emoji || '🏠') + '</div>';
+    var photos = L.photos || [];
+    var thumbs = '';
+    for (var p = 0; p < photos.length; p++) {
+      thumbs += '<div class="ph-item"><img src="' + escHtml(photos[p]) + '" alt="">'
+        + '<button type="button" class="ph-x" data-act="rmphoto" data-idx="' + i + '" data-pi="' + p + '" title="删除这张">×</button>'
+        + (p === 0
+            ? '<span class="ph-main">首图</span>'
+            : '<button type="button" class="ph-set" data-act="cover" data-idx="' + i + '" data-pi="' + p + '" title="设为封面">设首图</button>')
+        + '</div>';
+    }
+    var addTile = '<label class="ph-add">＋<span class="ph-add-t">上传照片</span><input type="file" accept="image/*" multiple data-photos="' + i + '" hidden></label>';
+    var pv = pendingVideos[i];
+    var videoBlock;
+    if (L.video) {
+      videoBlock = '<div class="video-preview"><video src="' + escHtml(L.video) + '" muted playsinline preload="metadata"></video></div>'
+        + '<div class="media-actions"><span class="small">视频：' + (pv ? ('待发布 · ' + (pv.size / 1048576).toFixed(1) + 'MB') : '已发布') + '</span>'
+        + '<button class="btn tiny ghost" data-act="rmvideo" data-idx="' + i + '" type="button">移除视频</button></div>';
+    } else {
+      videoBlock = '<label class="btn tiny file-btn">🎬 上传视频<input type="file" accept="video/*" data-video="' + i + '" hidden></label>'
+        + '<span class="small">mp4 · ≤30秒 · 建议≤15MB；有视频时该房源显示视频</span>';
+    }
     return '<div class="item-card">'
       + '<div class="item-head"><b>房源 ' + (i + 1) + '</b><div class="item-acts">'
       + '<button class="icon-btn" data-act="up" data-idx="' + i + '" type="button" ' + (i === 0 ? 'disabled' : '') + ' title="上移">↑</button>'
       + '<button class="icon-btn" data-act="down" data-idx="' + i + '" type="button" ' + (i === n - 1 ? 'disabled' : '') + ' title="下移">↓</button>'
       + '<button class="icon-btn danger" data-act="del" data-idx="' + i + '" type="button">✕ 删除</button>'
       + '</div></div>'
-      + '<div class="media-row">' + thumb
-      + '<div class="media-actions">'
-      + '<label class="btn tiny file-btn">📷 上传实拍照片<input type="file" accept="image/*" data-photo="' + i + '" hidden></label>'
-      + (L.photo
-          ? '<button class="btn tiny ghost" data-act="rmphoto" data-idx="' + i + '" type="button">移除照片</button>'
-          : '<span class="small">未上传时显示渐变占位图</span>')
-      + '</div></div>'
+      + '<div class="photos-grid">' + thumbs + addTile + '</div>'
+      + '<div class="video-row">' + videoBlock + '</div>'
       + '<div class="grid-fields">'
       + '<div class="field"><label>标题</label><input type="text" data-list="' + i + '" data-k="title" value="' + escHtml(L.title) + '"></div>'
       + '<div class="field"><label>面积 · 楼层</label><input type="text" data-list="' + i + '" data-k="size" value="' + escHtml(L.size) + '"></div>'
@@ -523,29 +554,83 @@ button{font-family:inherit}
       if (!confirm('确定删除这套房源吗？')) return;
       state.listings.splice(i, 1);
     } else if (act === 'rmphoto') {
-      state.listings[i].photo = '';
+      var pi = +btn.dataset.pi;
+      if (state.listings[i].photos) state.listings[i].photos.splice(pi, 1);
+    } else if (act === 'cover') {
+      var pi2 = +btn.dataset.pi;
+      var arr = state.listings[i].photos;
+      if (arr && pi2 > 0 && pi2 < arr.length) {
+        var first = arr.splice(pi2, 1)[0];
+        arr.unshift(first);
+      }
+    } else if (act === 'rmvideo') {
+      if (pendingVideos[i]) { try { URL.revokeObjectURL(pendingVideos[i].url); } catch (e) {} delete pendingVideos[i]; }
+      state.listings[i].video = '';
     }
     renderListingsEditor();
     schedulePreview();
   });
   $('listingsEditor').addEventListener('change', function (e) {
     var t = e.target;
-    if (t.dataset.photo == null) return;
-    var i = +t.dataset.photo;
-    var file = t.files && t.files[0];
-    if (!file) return;
-    toast('正在压缩图片…');
-    compressImage(file, 1280, 0.8, 'image/jpeg').then(function (url) {
-      state.listings[i].photo = url;
-      renderListingsEditor();
-      schedulePreview();
-      toast('照片已添加 ✅');
-    }, function (err) { alert('图片处理失败：' + err.message); });
+    if (t.dataset.photos != null) {
+      handlePhotoFiles(+t.dataset.photos, t.files);
+      t.value = '';
+      return;
+    }
+    if (t.dataset.video != null) {
+      handleVideoFile(+t.dataset.video, t.files && t.files[0]);
+      t.value = '';
+      return;
+    }
   });
+
+  function handlePhotoFiles(i, files) {
+    var list = Array.prototype.slice.call(files || []);
+    if (!list.length) return;
+    var L = state.listings[i];
+    if (!Array.isArray(L.photos)) L.photos = [];
+    var max = 24;
+    if (L.photos.length + list.length > max) {
+      list = list.slice(0, Math.max(0, max - L.photos.length));
+      if (!list.length) { alert('每套房源最多 ' + max + ' 张照片'); return; }
+      toast('最多 ' + max + ' 张，多余照片已忽略');
+    }
+    toast('正在压缩 ' + list.length + ' 张照片…');
+    var done = 0;
+    list.forEach(function (file) {
+      compressImage(file, 1100, 0.8, 'image/jpeg').then(function (url) {
+        L.photos.push(url);
+        done++;
+        if (done === list.length) { renderListingsEditor(); schedulePreview(); toast('已添加 ' + done + ' 张照片 ✅'); }
+      }, function (err) {
+        done++;
+        alert('第 ' + done + ' 张图片处理失败：' + err.message);
+        if (done === list.length) { renderListingsEditor(); schedulePreview(); }
+      });
+    });
+  }
+
+  function handleVideoFile(i, file) {
+    if (!file) return;
+    if (!/^video\//.test(file.type) && !/\.(mp4|mov|m4v|webm)$/i.test(file.name)) {
+      alert('请选择视频文件（推荐 mp4）'); return;
+    }
+    if (file.size > 30 * 1024 * 1024) {
+      alert('视频太大（' + (file.size / 1048576).toFixed(1) + 'MB）。建议用剪映/微信压缩到 15MB 以内再上传。'); return;
+    }
+    if (pendingVideos[i]) { try { URL.revokeObjectURL(pendingVideos[i].url); } catch (e) {} }
+    var url = URL.createObjectURL(file);
+    pendingVideos[i] = { file: file, url: url, size: file.size, name: file.name };
+    state.listings[i].video = url;
+    renderListingsEditor();
+    schedulePreview();
+    toast('视频已选择（发布时会自动上传）');
+  }
+
   $('addListing').addEventListener('click', function () {
     state.listings.push({
       title: '新上房源 · 待填写', size: '50㎡ · 中楼层', addr: '📍 南京 · 区域待填写',
-      price: '2,000', tags: ['近地铁', '可押一付一'], emoji: '🏠', photo: ''
+      price: '2,000', tags: ['近地铁', '可押一付一'], emoji: '🏠', photos: [], video: ''
     });
     renderListingsEditor();
     schedulePreview();
@@ -711,6 +796,26 @@ button{font-family:inherit}
     });
   }
 
+  function ghPutFile(token, path, base64, message) {
+    var sha = null;
+    return ghRequest('GET', '/contents/' + path + '?ref=' + GH.branch, token).then(function (r) {
+      if (r.status === 200) return r.json().then(function (j) { sha = j.sha; });
+      return null;
+    }).then(function () {
+      var body = { message: message || ('media: 上传 ' + path), content: base64, branch: GH.branch };
+      if (sha) body.sha = sha;
+      return ghRequest('PUT', '/contents/' + path, token, body);
+    });
+  }
+  function readFileBase64(file) {
+    return new Promise(function (resolve, reject) {
+      var fr = new FileReader();
+      fr.onload = function () { var s = String(fr.result); resolve(s.slice(s.indexOf(',') + 1)); };
+      fr.onerror = function () { reject(new Error('读取文件失败')); };
+      fr.readAsDataURL(file);
+    });
+  }
+
   $('btnPublish').addEventListener('click', function () {
     var token = getToken();
     if (!token) { switchTab('publish'); toast('请先配置发布令牌（见「发布」页说明）'); return; }
@@ -718,35 +823,82 @@ button{font-family:inherit}
     var oldText = btn.textContent;
     btn.disabled = true; btn.textContent = '⏳ 发布中…';
     log('— ' + new Date().toLocaleTimeString() + ' 开始发布 …');
-    var content = buildSiteDataJs(state);
-    var sha = null;
 
-    ghRequest('GET', '/contents/' + GH.path + '?ref=' + GH.branch, token).then(function (r) {
-      if (r.status === 200) return r.json().then(function (j) { sha = j.sha; });
-      if (r.status === 404) return null;
-      throw new Error('读取线上文件失败（HTTP ' + r.status + '）');
-    }).then(function () {
-      var body = { message: 'content: 通过编辑器更新网站内容', content: b64EncodeUnicode(content), branch: GH.branch };
-      if (sha) body.sha = sha;
-      return ghRequest('PUT', '/contents/' + GH.path, token, body);
-    }).then(function (r) {
-      if (r.status === 409) {
-        return ghRequest('GET', '/contents/' + GH.path + '?ref=' + GH.branch, token).then(function (r2) {
-          if (r2.status !== 200) throw new Error('发布冲突，请稍后重试');
-          return r2.json().then(function (j) {
-            return ghRequest('PUT', '/contents/' + GH.path, token, {
-              message: 'content: 通过编辑器更新网站内容', content: b64EncodeUnicode(content), branch: GH.branch, sha: j.sha
-            });
+    var jobs = [];
+    Object.keys(pendingVideos).forEach(function (k) { jobs.push({ type: 'video', idx: +k }); });
+    state.listings.forEach(function (L, i) {
+      (L.photos || []).forEach(function (ph, p) {
+        if (String(ph).indexOf('data:') === 0) jobs.push({ type: 'photo', idx: i, pi: p });
+      });
+    });
+
+    function runJob(j) {
+      if (j >= jobs.length) return null;
+      var job = jobs[j];
+      var ts = Date.now() + '-' + Math.floor(Math.random() * 10000);
+      if (job.type === 'video') {
+        var pv = pendingVideos[job.idx];
+        var ext = ((pv.name || 'v.mp4').split('.').pop() || 'mp4').toLowerCase().replace(/[^a-z0-9]/g, '');
+        if (ext !== 'mp4' && ext !== 'webm' && ext !== 'mov' && ext !== 'm4v') ext = 'mp4';
+        return readFileBase64(pv.file).then(function (b64) {
+          var path = 'media/v' + ts + '-' + job.idx + '.' + ext;
+          log('上传视频 ' + (j + 1) + '/' + jobs.length + ' …');
+          return ghPutFile(token, path, b64, 'media: 房源视频').then(function (r) {
+            if (!r.ok) { return r.text().then(function (t) { throw new Error('视频上传失败（HTTP ' + r.status + '）：' + t.slice(0, 120)); }); }
+            state.listings[job.idx].video = path;
+            delete pendingVideos[job.idx];
           });
         });
+      } else {
+        var L = state.listings[job.idx];
+        var b64 = String(L.photos[job.pi]).split(',')[1];
+        var path = 'media/p' + ts + '-' + job.idx + '-' + job.pi + '.jpg';
+        log('上传照片 ' + (j + 1) + '/' + jobs.length + ' …');
+        return ghPutFile(token, path, b64, 'media: 房源照片').then(function (r) {
+          if (!r.ok) { return r.text().then(function (t) { throw new Error('照片上传失败（HTTP ' + r.status + '）：' + t.slice(0, 120)); }); }
+          L.photos[job.pi] = path;
+        });
       }
-      return r;
-    }).then(function (r) {
-      if (!r.ok) { return r.text().then(function (t) { throw new Error('发布失败（HTTP ' + r.status + '）：' + t.slice(0, 160)); }); }
-      saveDraft();
-      log('✅ ' + new Date().toLocaleTimeString() + ' 发布成功！约 1 分钟后线上生效。');
-      toast('✅ 已发布！约 1 分钟后线上生效');
-    }).catch(function (err) {
+    }
+
+    function doPublishData() {
+      var content = buildSiteDataJs(state);
+      var sha = null;
+      return ghRequest('GET', '/contents/' + GH.path + '?ref=' + GH.branch, token).then(function (r) {
+        if (r.status === 200) return r.json().then(function (j) { sha = j.sha; });
+        if (r.status === 404) return null;
+        throw new Error('读取线上文件失败（HTTP ' + r.status + '）');
+      }).then(function () {
+        var body = { message: 'content: 通过编辑器更新网站内容', content: b64EncodeUnicode(content), branch: GH.branch };
+        if (sha) body.sha = sha;
+        return ghRequest('PUT', '/contents/' + GH.path, token, body);
+      }).then(function (r) {
+        if (r.status === 409) {
+          return ghRequest('GET', '/contents/' + GH.path + '?ref=' + GH.branch, token).then(function (r2) {
+            if (r2.status !== 200) throw new Error('发布冲突，请稍后重试');
+            return r2.json().then(function (j) {
+              return ghRequest('PUT', '/contents/' + GH.path, token, {
+                message: 'content: 通过编辑器更新网站内容', content: b64EncodeUnicode(content), branch: GH.branch, sha: j.sha
+              });
+            });
+          });
+        }
+        return r;
+      }).then(function (r) {
+        if (!r.ok) { return r.text().then(function (t) { throw new Error('发布失败（HTTP ' + r.status + '）：' + t.slice(0, 160)); }); }
+        saveDraft();
+        renderListingsEditor();
+        pushPreview();
+        log('✅ ' + new Date().toLocaleTimeString() + ' 发布成功！约 1 分钟后线上生效。');
+        toast('✅ 已发布！约 1 分钟后线上生效');
+      });
+    }
+
+    (function step(j) {
+      var p = runJob(j);
+      if (!p) return doPublishData();
+      return p.then(function () { return step(j + 1); });
+    })(0).catch(function (err) {
       log('❌ ' + err.message);
       toast('发布失败：' + err.message);
       if (/401|403/.test(err.message)) {
@@ -775,6 +927,12 @@ button{font-family:inherit}
     state = clone(window.SITE_DATA || {});
     state.stats = state.stats || []; state.listings = state.listings || [];
     state.reviews = state.reviews || []; state.faqs = state.faqs || []; state.cycleAreas = state.cycleAreas || [];
+    pendingVideos = {};
+    state.listings.forEach(function (L) {
+      if (!Array.isArray(L.photos)) L.photos = [];
+      if (L.photo) { if (!L.photos.length) L.photos.push(L.photo); delete L.photo; }
+      if (typeof L.video !== 'string') L.video = '';
+    });
     initAll();
     toast('已恢复为线上版本');
   });

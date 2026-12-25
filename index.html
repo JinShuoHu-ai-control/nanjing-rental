@@ -188,8 +188,22 @@ section{padding:64px 0 8px}
   font-size:11px;color:rgba(30,30,70,.72);background:rgba(255,255,255,.66);
   -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
   border:1px solid rgba(30,30,70,.12)}
-.photo .addr{position:absolute;left:14px;bottom:12px;font-size:12.5px;color:rgba(30,30,70,.85);
-  text-shadow:0 1px 4px rgba(255,255,255,.6)}
+.photo .addr{position:absolute;left:14px;top:12px;max-width:62%;font-size:12.5px;color:rgba(30,30,70,.85);
+  text-shadow:0 1px 4px rgba(255,255,255,.6);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* ---------- 房源媒体：多图轮播 / 视频 ---------- */
+.carousel .track{position:absolute;top:0;left:0;width:100%;height:100%;display:flex;transition:transform .38s ease;will-change:transform}
+.carousel .slide{flex:0 0 100%;width:100%;height:100%;object-fit:cover;display:block;background:#e9eaf5}
+.carousel .dots{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;z-index:3}
+.carousel .dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.6);margin:0 3px;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:.25s}
+.carousel .dots i.on{background:#fff;width:16px;border-radius:3px}
+.carousel .arr{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:34px;height:34px;border-radius:50%;border:none;background:rgba(20,20,50,.32);color:#fff;font-size:22px;line-height:1;display:none;cursor:pointer;align-items:center;justify-content:center;padding:0 0 3px}
+.carousel:hover .arr{display:flex}
+@media (hover:none){.carousel .arr{display:none!important}}
+.carousel .arr.prev{left:10px}
+.carousel .arr.next{right:10px}
+.photo .media-video{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;display:block;background:#0b0b18;z-index:0}
+.photo .fs-btn{position:absolute;right:12px;bottom:12px;z-index:4;display:inline-flex;align-items:center;gap:4px;padding:5px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.5);background:rgba(20,20,50,.5);color:#fff;font-size:12px;font-weight:600;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);touch-action:manipulation}
+.photo .fs-btn:active{transform:scale(.96)}
 .listing-body{padding:18px 20px 20px}
 .listing-title{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap}
 .listing-title h3{font-size:18px;font-weight:800;margin-bottom:6px}
@@ -497,6 +511,7 @@ footer .heart{color:#f472b6}
   function renderAll(d){
     if(!d) return;
     D = d;
+    clearCarouselTimers();
     var name = String(d.name || '陈宇').replace(/^\s+|\s+$/g,'');
     document.title = name + ' · 南京租房 | 真实房源 免费带看';
     var ogt = document.querySelector('meta[property="og:title"]');
@@ -540,18 +555,42 @@ footer .heart{color:#f472b6}
     var ls = d.listings || [], lh = '';
     for(var j=0;j<ls.length;j++){
       var L = ls[j];
-      var hasPhoto = !!L.photo;
       var pc = 'p' + ((j % 4) + 1);
-      var style = hasPhoto ? ' style="background:url(\'' + L.photo + '\') center/cover no-repeat"' : '';
-      var tagTxt = hasPhoto ? '实拍图' : '实拍图 · 待替换';
       var tags = '';
       for(var k=0;k<(L.tags||[]).length;k++){ tags += '<span>' + esc(L.tags[k]) + '</span>'; }
-      lh += '<div class="listing reveal">'
-        + '<div class="photo ' + pc + '"' + style + '>'
-        +   '<span class="tag">' + tagTxt + '</span>'
-        +   (hasPhoto ? '' : '<span class="emoji">' + esc(L.emoji || '🏠') + '</span>')
-        +   '<span class="addr">' + esc(L.addr || '') + '</span>'
-        + '</div>'
+      var media = '';
+      if(L.video){
+        media = '<div class="photo has-video">'
+          + '<video class="media-video" src="' + esc(L.video) + '"' + (L.poster ? ' poster="' + esc(L.poster) + '"' : '') + ' autoplay muted loop playsinline webkit-playsinline x5-playsinline preload="metadata"></video>'
+          + '<button class="fs-btn" type="button">⛶ 全屏</button>'
+          + '<span class="tag">实地视频</span>'
+          + '<span class="addr">' + esc(L.addr || '') + '</span>'
+          + '</div>';
+      } else {
+        var photos = (L.photos && L.photos.length) ? L.photos : (L.photo ? [L.photo] : []);
+        if(photos.length){
+          var slides = '', dots = '';
+          for(var s=0;s<photos.length;s++){
+            slides += '<img class="slide" src="' + esc(photos[s]) + '" alt="房源实拍">';
+            dots += '<i' + (s===0 ? ' class="on"' : '') + '></i>';
+          }
+          media = '<div class="photo carousel">'
+            + '<div class="track">' + slides + '</div>'
+            + '<button class="arr prev" type="button" aria-label="上一张">‹</button>'
+            + '<button class="arr next" type="button" aria-label="下一张">›</button>'
+            + '<div class="dots">' + dots + '</div>'
+            + '<span class="tag">实拍图 1/' + photos.length + '</span>'
+            + '<span class="addr">' + esc(L.addr || '') + '</span>'
+            + '</div>';
+        } else {
+          media = '<div class="photo ' + pc + '">'
+            + '<span class="tag">实拍图 · 待替换</span>'
+            + '<span class="emoji">' + esc(L.emoji || '🏠') + '</span>'
+            + '<span class="addr">' + esc(L.addr || '') + '</span>'
+            + '</div>';
+        }
+      }
+      lh += '<div class="listing reveal">' + media
         + '<div class="listing-body">'
         +   '<div class="listing-title"><h3>' + esc(L.title || '') + '</h3><span style="font-size:12.5px;color:var(--ink3)">' + esc(L.size || '') + '</span></div>'
         +   '<div class="tags">' + tags + '</div>'
@@ -560,6 +599,7 @@ footer .heart{color:#f472b6}
         + '</div>';
     }
     $('listingsBox').innerHTML = lh;
+    initCarousels();
 
     /* 首屏漂浮气泡（取第一套房源） */
     var fc3 = $('fc3');
@@ -630,6 +670,82 @@ footer .heart{color:#f472b6}
       for(var q=0;q<all.length;q++){ all[q].textContent = all[q].dataset.to; }
     }
   }
+
+  /* ---------- 房源多图轮播 & 视频 ---------- */
+  var carouselTimers = [];
+  function clearCarouselTimers(){
+    for(var i=0;i<carouselTimers.length;i++){ clearInterval(carouselTimers[i]); }
+    carouselTimers = [];
+  }
+  function initCarousels(){
+    clearCarouselTimers();
+    var list = document.querySelectorAll('.carousel');
+    for(var i=0;i<list.length;i++){
+      (function(root){
+        var track = root.querySelector('.track');
+        var slides = root.querySelectorAll('.slide');
+        var n = slides.length;
+        var dotsWrap = root.querySelector('.dots');
+        var tag = root.querySelector('.tag');
+        if(n < 2){ if(dotsWrap) dotsWrap.style.display = 'none'; return; }
+        var idx = 0, timer = null;
+        var dots = dotsWrap ? dotsWrap.querySelectorAll('i') : [];
+        function go(k){
+          idx = (k + n) % n;
+          track.style.transform = 'translateX(-' + (idx * 100) + '%)';
+          for(var j=0;j<dots.length;j++){ dots[j].className = (j === idx ? 'on' : ''); }
+          if(tag) tag.textContent = '实拍图 ' + (idx + 1) + '/' + n;
+        }
+        function next(){ go(idx + 1); }
+        function prev(){ go(idx - 1); }
+        function stop(){ if(timer){ clearInterval(timer); timer = null; } }
+        function start(){ stop(); timer = setInterval(next, 4200); carouselTimers.push(timer); }
+        function ts(e){ stop(); var t = e.touches ? e.touches[0] : e; root._sx = t.clientX; root._sy = t.clientY; }
+        function te(e){
+          var t = e.changedTouches ? e.changedTouches[0] : e;
+          var dx = t.clientX - root._sx, dy = t.clientY - root._sy;
+          if(Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy)){ if(dx < 0){ next(); } else { prev(); } }
+          start();
+        }
+        root.addEventListener('touchstart', ts, false);
+        root.addEventListener('touchend', te, false);
+        var bp = root.querySelector('.arr.prev'), bn = root.querySelector('.arr.next');
+        if(bp) bp.addEventListener('click', function(ev){ ev.preventDefault(); prev(); start(); });
+        if(bn) bn.addEventListener('click', function(ev){ ev.preventDefault(); next(); start(); });
+        for(var d=0; d<dots.length; d++){
+          (function(di){ dots[di].addEventListener('click', function(ev){ ev.preventDefault(); go(di); start(); }); })(d);
+        }
+        start();
+      })(list[i]);
+    }
+  }
+  function activateVideo(v){
+    v.controls = true; v.muted = false;
+    try { v.play(); } catch(e){}
+    try {
+      if(v.requestFullscreen){ v.requestFullscreen(); return; }
+      if(v.webkitRequestFullscreen){ v.webkitRequestFullscreen(); return; }
+      if(v.webkitEnterFullscreen){ v.webkitEnterFullscreen(); return; }
+    } catch(e){}
+  }
+  function resetVideos(){
+    var vids = document.querySelectorAll('.media-video');
+    for(var i=0;i<vids.length;i++){ vids[i].muted = true; vids[i].controls = false; try{ vids[i].play(); }catch(e){} }
+  }
+  document.addEventListener('click', function(e){
+    var t = e.target;
+    var btn = (t && t.closest) ? t.closest('.fs-btn') : null;
+    var v = null;
+    if(btn){ var ph = btn.parentNode; if(ph) v = ph.querySelector('video'); }
+    else if(t && t.tagName === 'VIDEO'){ v = t; }
+    if(v){ activateVideo(v); }
+  });
+  document.addEventListener('fullscreenchange', function(){ if(!document.fullscreenElement){ resetVideos(); } });
+  document.addEventListener('webkitfullscreenchange', function(){ if(!document.webkitFullscreenElement){ resetVideos(); } });
+  document.addEventListener('WeixinJSBridgeReady', function(){
+    var vids = document.querySelectorAll('.media-video');
+    for(var i=0;i<vids.length;i++){ try{ vids[i].play(); }catch(e){} }
+  }, false);
 
   /* ---------- 复制微信号 ---------- */
   var toast = document.getElementById('toast'), toastTimer;
