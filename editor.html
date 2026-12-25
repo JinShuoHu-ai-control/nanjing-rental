@@ -513,7 +513,7 @@ button{font-family:inherit}
         + '<div class="media-actions"><span class="small">视频：' + (pv ? ('待发布 · ' + (pv.size / 1048576).toFixed(1) + 'MB') : '已发布') + '</span>'
         + '<button class="btn tiny ghost" data-act="rmvideo" data-idx="' + i + '" type="button">移除视频</button></div>';
     } else {
-      videoBlock = '<label class="btn tiny file-btn">🎬 上传视频<input type="file" accept="video/*" data-video="' + i + '" hidden></label>'
+      videoBlock = '<label class="btn tiny file-btn">🎬 上传视频<input type="file" accept="video/mp4,.mp4" data-video="' + i + '" hidden></label>'
         + '<span class="small">mp4 · ≤30秒 · 建议≤15MB；有视频时该房源显示视频</span>';
     }
     return '<div class="item-card">'
@@ -626,8 +626,8 @@ button{font-family:inherit}
 
   function handleVideoFile(i, file) {
     if (!file) return;
-    if (!/^video\//.test(file.type) && !/\.(mp4|mov|m4v|webm)$/i.test(file.name)) {
-      alert('请选择视频文件（推荐 mp4）'); return;
+    if (!/\.mp4$/i.test(file.name)) {
+      alert('请选择 mp4 视频。手机录的 .mov 请先用剪映/微信导出成 mp4 再上传。'); return;
     }
     if (file.size > 30 * 1024 * 1024) {
       alert('视频太大（' + (file.size / 1048576).toFixed(1) + 'MB）。建议用剪映/微信压缩到 15MB 以内再上传。'); return;
