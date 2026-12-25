@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>网站内容编辑器 · 南京租房</title>
+<style>
+:root{
+  --bg:#0b0b16; --panel:#12122a; --card:#17172f;
+  --line:rgba(255,255,255,.10);
+  --ink:#f1f1fa; --ink2:#b9b9d6; --ink3:#8b8bb0;
+  --accent:#8b5cf6; --accent2:#22d3ee;
+  --grad:linear-gradient(120deg,#8b5cf6,#3b82f6);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:#7dd3fc}
+button{font-family:inherit}
+.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 20px;background:rgba(11,11,22,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px}
+.brand .logo{width:38px;height:38px;border-radius:12px;background:var(--grad);display:grid;place-items:center;font-size:19px;flex:none}
+.brand b{font-size:16px;display:block;line-height:1.3}
+.brand small{color:var(--ink3);font-size:12px}
+.top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.save-state{font-size:12px;color:var(--ink3);margin-right:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:rgba(255,255,255,.07);color:var(--ink);padding:9px 16px;border-radius:10px;font-size:13.5px;font-weight:600;cursor:pointer;text-decoration:none;transition:.2s;line-height:1.3}
+.btn:hover{border-color:rgba(255,255,255,.32)}
+.btn.primary{background:var(--grad);border-color:transparent;color:#fff;box-shadow:0 6px 18px rgba(99,102,241,.35)}
+.btn.ghost{background:transparent}
+.btn.add{width:100%;border-style:dashed;margin-top:4px;color:var(--ink2)}
+.btn.tiny{padding:6px 12px;font-size:12.5px}
+.btn:disabled{opacity:.55;cursor:wait}
+.layout{display:flex;gap:18px;padding:18px 20px 60px;max-width:1500px;margin:0 auto;align-items:flex-start}
+.left{flex:1 1 560px;min-width:0}
+.right{flex:0 0 390px;position:sticky;top:80px}
+@media (max-width:1000px){
+  .layout{flex-direction:column}
+  .right{position:static;flex:none;width:100%;order:2}
+  .left{order:1;width:100%}
+  .tabs{position:static!important}
+}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;padding:8px;border-radius:14px;border:1px solid var(--line);background:rgba(11,11,22,.9);position:sticky;top:70px;z-index:20}
+.tab{border:1px solid transparent;background:transparent;color:var(--ink2);padding:8px 14px;border-radius:10px;font-size:13.5px;cursor:pointer;font-weight:600;transition:.2s}
+.tab:hover{color:#fff}
+.tab.active{background:var(--grad);color:#fff}
+.panel{display:none;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}
+.panel.active{display:block}
+.panel h2{font-size:18px;margin:0 0 4px}
+.lead{color:var(--ink2);font-size:13px;margin:0 0 16px}
+.field{display:flex;flex-direction:column;gap:5px;margin-bottom:12px;min-width:0}
+.field label{font-size:12.5px;color:var(--ink2);font-weight:600}
+.field input[type=text],.field input[type=number],.field input[type=password],.field textarea{width:100%;background:#0d0d1e;border:1px solid var(--line);border-radius:10px;color:var(--ink);padding:10px 12px;font-size:14px;outline:none;font-family:inherit;line-height:1.5}
+.field textarea{resize:vertical;min-height:60px}
+.field input:focus,.field textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(139,92,246,.2)}
+.field small{color:var(--ink3);font-size:11.5px}
+.grid-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+@media (max-width:560px){.grid-fields,.grid-3{grid-template-columns:1fr}}
+.item-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.item-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.item-head b{font-size:13.5px}
+.item-acts{display:flex;gap:6px;flex-wrap:wrap}
+.icon-btn{background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--ink2);padding:4px 10px;border-radius:8px;font-size:12px;cursor:pointer}
+.icon-btn:hover{color:#fff;border-color:rgba(255,255,255,.3)}
+.icon-btn.danger{color:#fca5a5;border-color:rgba(248,113,113,.35)}
+.icon-btn:disabled{opacity:.3;cursor:not-allowed}
+.media-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.media-actions{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.photo-thumb{width:132px;height:84px;border-radius:10px;background-size:cover;background-position:center;flex:none;display:grid;place-items:center;font-size:30px;border:1px solid var(--line)}
+.photo-thumb.ph-empty{background:linear-gradient(135deg,#3a2a70,#0d2a3a)}
+.file-btn{cursor:pointer;position:relative;overflow:hidden}
+.avatar-row,.qr-row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.avatar-prev{width:72px;height:72px;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 30% 25%,#3b3b6e,#14142e 70%);display:grid;place-items:center;font-size:26px;font-weight:800;flex:none}
+.avatar-prev img{width:100%;height:100%;object-fit:cover}
+.qr-prev{width:104px;height:104px;border-radius:12px;background:#fff;display:grid;place-items:center;color:#777;font-size:11px;overflow:hidden;flex:none;text-align:center;padding:6px}
+.qr-prev img{width:100%;height:100%;object-fit:contain}
+.tip{background:rgba(34,211,238,.08);border:1px solid rgba(34,211,238,.25);border-radius:10px;padding:10px 12px;font-size:12.5px;color:var(--ink2)}
+.card-box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.card-box h3{font-size:15px;margin:0 0 8px}
+.card-box p,.card-box li{font-size:13px;color:var(--ink2)}
+.card-box ol{padding-left:20px;margin:8px 0}
+.token-row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.token-row input{flex:1;min-width:200px;background:#0d0d1e;border:1px solid var(--line);border-radius:10px;color:var(--ink);padding:10px 12px;font-size:13px;outline:none}
+.token-state{font-size:12.5px;color:#86efac;margin:0}
+.help{margin:8px 0;font-size:13px;color:var(--ink2)}
+.help summary{cursor:pointer;color:#7dd3fc}
+.log{font-family:Consolas,monospace;font-size:12px;color:var(--ink3);white-space:pre-wrap;margin-top:10px;min-height:18px}
+.small{font-size:12px;color:var(--ink3)}
+.empty{color:var(--ink3);text-align:center;padding:18px 0;font-size:13px}
+.phone-wrap{width:100%;max-width:390px;margin:0 auto;border-radius:26px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.5);background:#000}
+.phone-wrap iframe{display:block;width:100%;height:76vh;min-height:520px;border:0}
+.preview-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;max-width:390px;margin:10px auto 0;font-size:12px;color:var(--ink3)}
+#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(16px);z-index:200;background:#1e1e3f;border:1px solid var(--line);color:#fff;padding:10px 20px;border-radius:999px;font-size:13.5px;opacity:0;pointer-events:none;transition:.25s;max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (max-width:640px){
+  .topbar{padding:10px 14px}
+  .layout{padding:12px 12px 50px}
+  .panel{padding:14px}
+  .brand b{font-size:15px}
+  .save-state{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">✏️</span>
+    <div>
+      <b>网站内容编辑器</b>
+      <small>南京租房 · 改完点「发布」即可更新线上网站</small>
+    </div>
+  </div>
+  <div class="top-actions">
+    <span class="save-state" id="saveState">已载入</span>
+    <button class="btn ghost" id="btnDownload" title="下载 site-data.js，可手动上传到 GitHub">⬇ 下载数据文件</button>
+    <button class="btn primary" id="btnPublish">🚀 发布到网站</button>
+  </div>
+</header>
+
+<div class="layout">
+  <div class="left">
+    <nav class="tabs" id="tabs">
+      <button class="tab active" data-tab="basic">基本信息</button>
+      <button class="tab" data-tab="stats">数据</button>
+      <button class="tab" data-tab="listings">房源</button>
+      <button class="tab" data-tab="reviews">评价</button>
+      <button class="tab" data-tab="faqs">问答</button>
+      <button class="tab" data-tab="contact">联系</button>
+      <button class="tab" data-tab="publish">发布</button>
+    </nav>
+
+    <!-- ============ 基本信息 ============ -->
+    <section class="panel active" id="panel-basic">
+      <h2>基本信息</h2>
+      <p class="lead">首屏展示的头像、名字、标题等。</p>
+
+      <div class="field">
+        <label>头像照片</label>
+        <div class="avatar-row">
+          <div class="avatar-prev" id="avatarPrev">陈</div>
+          <div>
+            <label class="btn tiny file-btn">📷 上传头像<input type="file" id="avatarFile" accept="image/*" hidden></label>
+            <button class="btn tiny ghost" id="avatarClear" type="button">清除头像</button>
+            <div class="small" style="margin-top:4px">不上传则显示姓名首字</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-fields">
+        <div class="field"><label>姓名</label><input type="text" id="f-name"></div>
+        <div class="field"><label>身份 / 定位</label><input type="text" id="f-role"></div>
+        <div class="field"><label>从业年限（年）</label><input type="number" id="f-years" min="0"></div>
+      </div>
+      <div class="grid-fields">
+        <div class="field"><label>首屏大标题 · 第一行</label><input type="text" id="f-h1"></div>
+        <div class="field"><label>首屏大标题 · 第二行</label><input type="text" id="f-h2"></div>
+      </div>
+      <div class="field">
+        <label>轮播区域（多个用逗号隔开）</label>
+        <input type="text" id="f-areas">
+        <small>首屏会轮流显示：正在帮你找「鼓楼」的房源…</small>
+      </div>
+      <p class="tip">💡 「真实房源 / 收费透明 / 免费带看」徽章、服务介绍、服务流程为固定模板；要改可以告诉我。</p>
+    </section>
+
+    <!-- ============ 数据 ============ -->
+    <section class="panel" id="panel-stats">
+      <h2>信任数据</h2>
+      <p class="lead">首屏下方那四个大数字卡片（数字会自动滚动）。</p>
+      <div id="statsEditor"></div>
+    </section>
+
+    <!-- ============ 房源 ============ -->
+    <section class="panel" id="panel-listings">
+      <h2>精选房源</h2>
+      <p class="lead">可增删、调整顺序；每套可单独上传实拍照片（自动压缩）。</p>
+      <div id="listingsEditor"></div>
+      <button class="btn add" id="addListing" type="button">＋ 添加房源</button>
+    </section>
+
+    <!-- ============ 评价 ============ -->
+    <section class="panel" id="panel-reviews">
+      <h2>客户评价</h2>
+      <p class="lead">建议用真实客户评价。</p>
+      <div id="reviewsEditor"></div>
+      <button class="btn add" id="addReview" type="button">＋ 添加评价</button>
+    </section>
+
+    <!-- ============ 问答 ============ -->
+    <section class="panel" id="panel-faqs">
+      <h2>常见问题</h2>
+      <div id="faqsEditor"></div>
+      <button class="btn add" id="addFaq" type="button">＋ 添加问答</button>
+    </section>
+
+    <!-- ============ 联系 ============ -->
+    <section class="panel" id="panel-contact">
+      <h2>联系方式</h2>
+      <p class="lead">客户最终看到并转化的地方，务必填对。</p>
+      <div class="grid-fields">
+        <div class="field"><label>微信号</label><input type="text" id="f-wechat"></div>
+        <div class="field"><label>手机号</label><input type="text" id="f-phone"></div>
+      </div>
+      <div class="field">
+        <label>微信二维码图片</label>
+        <div class="qr-row">
+          <div class="qr-prev" id="qrPrev">暂无二维码</div>
+          <div>
+            <label class="btn tiny file-btn">📷 上传二维码<input type="file" id="qrFile" accept="image/*" hidden></label>
+            <button class="btn tiny ghost" id="qrClear" type="button">清除二维码</button>
+            <div class="small" style="margin-top:4px">上传后网页会显示真实二维码，替代占位图。<br>建议直接用微信「保存二维码」的原图。</div>
+          </div>
+        </div>
+      </div>
+      <div class="field"><label>底部备注（看房时间等）</label><input type="text" id="f-note"></div>
+    </section>
+
+    <!-- ============ 发布 ============ -->
+    <section class="panel" id="panel-publish">
+      <h2>发布与备份</h2>
+
+      <div class="card-box">
+        <h3>✅ 方式一：一键发布（推荐，配置一次即可）</h3>
+        <p>配置好 GitHub 发布令牌后，每次改完点顶部「🚀 发布到网站」，约 1 分钟后线上自动更新。</p>
+        <details class="help">
+          <summary>如何获取发布令牌？（点开看步骤，只需做一次）</summary>
+          <ol>
+            <li>打开 <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a>（需登录 GitHub 账号）</li>
+            <li>Token name 随便填，如 <code>rental-editor</code></li>
+            <li>Expiration 选长一点（如 1 年），或 No expiration</li>
+            <li>Repository access → Only select repositories → 选 <b>nanjing-rental</b></li>
+            <li>Permissions → Repository permissions → 找到 <b>Contents</b> → 设为 <b>Read and write</b></li>
+            <li>点 Generate token，复制生成的令牌（github_pat_… 开头）</li>
+            <li>粘贴到下面输入框并点「保存令牌」</li>
+          </ol>
+          <p class="small">该令牌只能改这个仓库的内容，不会泄露账号密码；如担心可随时在 GitHub 设置里撤销。</p>
+        </details>
+        <div class="token-row">
+          <input type="password" id="f-token" placeholder="粘贴 GitHub 令牌（github_pat_… 或 ghp_…）" autocomplete="off">
+          <button class="btn" id="btnSaveToken" type="button">保存令牌</button>
+          <button class="btn ghost" id="btnClearToken" type="button">清除</button>
+        </div>
+        <p class="token-state" id="tokenState">未配置</p>
+      </div>
+
+      <div class="card-box">
+        <h3>⬇️ 方式二：下载数据文件，手动上传（不需要令牌）</h3>
+        <p>点「下载数据文件」得到 <code>site-data.js</code>，然后：</p>
+        <ol>
+          <li>打开 GitHub 仓库 <a href="https://github.com/JinShuoHu-ai-control/nanjing-rental" target="_blank" rel="noopener">JinShuoHu-ai-control/nanjing-rental</a></li>
+          <li>点 <b>Add file → Upload files</b></li>
+          <li>把下载的 <code>site-data.js</code> 拖进去（同名会覆盖）→ 点 <b>Commit changes</b></li>
+          <li>约 1 分钟后网站自动更新</li>
+        </ol>
+        <p class="small">也可以把下载的文件发给网站管理员，让他帮你上传。</p>
+      </div>
+
+      <div class="card-box">
+        <h3>其它</h3>
+        <button class="btn ghost" id="btnResetDraft" type="button">↺ 放弃未发布的修改，恢复为线上版本</button>
+        <p class="small" style="margin-top:8px">草稿会自动保存在当前浏览器里（不公开）。换手机/换浏览器后草稿不会跟过去，记得「发布」或「下载数据文件」。</p>
+      </div>
+
+      <div id="publishLog" class="log"></div>
+    </section>
+  </div>
+
+  <!-- ============ 实时预览 ============ -->
+  <div class="right">
+    <div class="phone-wrap">
+      <iframe id="previewFrame" src="index.html" title="实时预览"></iframe>
+    </div>
+    <div class="preview-bar">
+      <span>📱 实时预览（以手机实际效果为准）</span>
+      <button class="btn tiny ghost" id="btnRefreshPreview" type="button">↻ 刷新</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script src="site-data.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var STORAGE_DRAFT = 'nr_editor_draft_v1';
+  var STORAGE_TOKEN = 'nr_gh_token';
+  var GH = { owner: 'JinShuoHu-ai-control', repo: 'nanjing-rental', path: 'site-data.js', branch: 'main' };
+
+  function $(id) { return document.getElementById(id); }
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+  function escHtml(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+
+  // ---------------- 初始数据：草稿 > 线上 ----------------
+  var draftLoaded = false;
+  var state;
+  try {
+    var rawDraft = localStorage.getItem(STORAGE_DRAFT);
+    if (rawDraft) { state = JSON.parse(rawDraft); draftLoaded = true; }
+  } catch (e) { state = null; }
+  if (!state) state = clone(window.SITE_DATA || {});
+  state.stats = state.stats || [];
+  state.listings = state.listings || [];
+  state.reviews = state.reviews || [];
+  state.faqs = state.faqs || [];
+  state.cycleAreas = state.cycleAreas || [];
+
+  // ---------------- 轻提示 ----------------
+  var toastTimer = null;
+  function toast(msg) {
+    var t = $('toast');
+    t.textContent = msg; t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2200);
+  }
+  function log(msg) {
+    var el = $('publishLog');
+    el.textContent += (el.textContent ? '\n' : '') + msg;
+  }
+
+  // ---------------- 实时预览 ----------------
+  var previewTimer = null;
+  function schedulePreview() {
+    clearTimeout(previewTimer);
+    previewTimer = setTimeout(pushPreview, 220);
+    scheduleSave();
+  }
+  function pushPreview() {
+    var f = $('previewFrame');
+    if (f && f.contentWindow) {
+      try { f.contentWindow.postMessage({ type: 'NR_PREVIEW', data: state }, '*'); } catch (e) {}
+    }
+  }
+  $('previewFrame').addEventListener('load', function () { setTimeout(pushPreview, 80); });
+  $('btnRefreshPreview').addEventListener('click', function () {
+    $('previewFrame').src = 'index.html?t=' + Date.now();
+  });
+
+  // ---------------- 草稿自动保存 ----------------
+  var saveTimer = null;
+  function scheduleSave() {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(saveDraft, 500);
+  }
+  function saveDraft() {
+    try {
+      localStorage.setItem(STORAGE_DRAFT, JSON.stringify(state));
+      var t = new Date();
+      $('saveState').textContent = '草稿已保存 ' + pad(t.getHours()) + ':' + pad(t.getMinutes());
+    } catch (e) {
+      $('saveState').textContent = '⚠ 草稿太大存不下（不影响发布）';
+    }
+  }
+
+  // ---------------- 标签页切换 ----------------
+  function switchTab(name) {
+    document.querySelectorAll('.tab').forEach(function (b) { b.classList.toggle('active', b.dataset.tab === name); });
+    document.querySelectorAll('.panel').forEach(function (p) { p.classList.toggle('active', p.id === 'panel-' + name); });
+  }
+  $('tabs').addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('.tab') : null;
+    if (b) switchTab(b.dataset.tab);
+  });
+
+  // ---------------- 图片压缩 ----------------
+  function compressImage(file, maxW, quality, mime) {
+    return new Promise(function (resolve, reject) {
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function () {
+        try {
+          var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+          if (!w || !h) throw new Error('图片尺寸无效');
+          var k = Math.min(1, maxW / w);
+          w = Math.max(1, Math.round(w * k)); h = Math.max(1, Math.round(h * k));
+          var cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+          var ctx = cv.getContext('2d');
+          var m = mime || 'image/jpeg';
+          if (m === 'image/jpeg') { ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h); }
+          ctx.drawImage(img, 0, 0, w, h);
+          resolve(cv.toDataURL(m, quality == null ? 0.82 : quality));
+        } catch (err) { reject(err); }
+        finally { URL.revokeObjectURL(url); }
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); reject(new Error('无法读取该图片')); };
+      img.src = url;
+    });
+  }
+
+  // ============================================================
+  //  表单绑定
+  // ============================================================
+  function bindField(id, get, set) {
+    var el = $(id);
+    el.value = get() == null ? '' : get();
+    el.addEventListener('input', function () { set(el.value); schedulePreview(); });
+  }
+
+  function initBasic() {
+    bindField('f-name', function () { return state.name; }, function (v) { state.name = v; updateAvatarPrev(); });
+    bindField('f-role', function () { return state.role; }, function (v) { state.role = v; });
+    var y = $('f-years');
+    y.value = state.years == null ? '' : state.years;
+    y.addEventListener('input', function () { state.years = Number(y.value) || 0; schedulePreview(); });
+    bindField('f-h1', function () { return state.headline1; }, function (v) { state.headline1 = v; });
+    bindField('f-h2', function () { return state.headline2; }, function (v) { state.headline2 = v; });
+    var a = $('f-areas');
+    a.value = (state.cycleAreas || []).join('，');
+    a.addEventListener('input', function () {
+      state.cycleAreas = a.value.split(/[,，、\s]+/).map(function (s) { return s.trim(); }).filter(Boolean);
+      schedulePreview();
+    });
+
+    // 头像上传
+    $('avatarFile').addEventListener('change', function (e) {
+      var file = e.target.files && e.target.files[0];
+      if (!file) return;
+      compressImage(file, 400, 0.85, 'image/jpeg').then(function (url) {
+        state.avatar = url; updateAvatarPrev(); schedulePreview();
+        toast('头像已更新');
+      }, function (err) { alert('图片处理失败：' + err.message); });
+      e.target.value = '';
+    });
+    $('avatarClear').addEventListener('click', function () {
+      state.avatar = ''; updateAvatarPrev(); schedulePreview();
+    });
+  }
+
+  function updateAvatarPrev() {
+    var box = $('avatarPrev');
+    if (state.avatar) box.innerHTML = '<img src="' + state.avatar + '" alt="">';
+    else box.textContent = (state.name || '陈').trim().charAt(0) || '陈';
+  }
+
+  // ---------------- 信任数据 ----------------
+  function renderStatsEditor() {
+    var h = '';
+    state.stats.forEach(function (s, i) {
+      h += '<div class="item-card"><div class="item-head"><b>数据 ' + (i + 1) + '</b></div>'
+        + '<div class="grid-3">'
+        + '<div class="field"><label>数字</label><input type="number" data-stat="' + i + '" data-k="num" value="' + escHtml(s.num) + '"></div>'
+        + '<div class="field"><label>后缀</label><input type="text" data-stat="' + i + '" data-k="suffix" value="' + escHtml(s.suffix) + '"></div>'
+        + '<div class="field"><label>说明文字</label><input type="text" data-stat="' + i + '" data-k="label" value="' + escHtml(s.label) + '"></div>'
+        + '</div></div>';
+    });
+    $('statsEditor').innerHTML = h;
+  }
+  $('statsEditor').addEventListener('input', function (e) {
+    var t = e.target;
+    if (t.dataset.stat == null) return;
+    var i = +t.dataset.stat, k = t.dataset.k;
+    state.stats[i][k] = (k === 'num') ? (Number(t.value) || 0) : t.value;
+    schedulePreview();
+  });
+
+  // ---------------- 房源 ----------------
+  function listingEditorHtml(L, i, n) {
+    var thumb = L.photo
+      ? '<div class="photo-thumb" style="background-image:url(\'' + L.photo + '\')"></div>'
+      : '<div class="photo-thumb ph-empty">' + escHtml(L.emoji || '🏠') + '</div>';
+    return '<div class="item-card">'
+      + '<div class="item-head"><b>房源 ' + (i + 1) + '</b><div class="item-acts">'
+      + '<button class="icon-btn" data-act="up" data-idx="' + i + '" type="button" ' + (i === 0 ? 'disabled' : '') + ' title="上移">↑</button>'
+      + '<button class="icon-btn" data-act="down" data-idx="' + i + '" type="button" ' + (i === n - 1 ? 'disabled' : '') + ' title="下移">↓</button>'
+      + '<button class="icon-btn danger" data-act="del" data-idx="' + i + '" type="button">✕ 删除</button>'
+      + '</div></div>'
+      + '<div class="media-row">' + thumb
+      + '<div class="media-actions">'
+      + '<label class="btn tiny file-btn">📷 上传实拍照片<input type="file" accept="image/*" data-photo="' + i + '" hidden></label>'
+      + (L.photo
+          ? '<button class="btn tiny ghost" data-act="rmphoto" data-idx="' + i + '" type="button">移除照片</button>'
+          : '<span class="small">未上传时显示渐变占位图</span>')
+      + '</div></div>'
+      + '<div class="grid-fields">'
+      + '<div class="field"><label>标题</label><input type="text" data-list="' + i + '" data-k="title" value="' + escHtml(L.title) + '"></div>'
+      + '<div class="field"><label>面积 · 楼层</label><input type="text" data-list="' + i + '" data-k="size" value="' + escHtml(L.size) + '"></div>'
+      + '</div>'
+      + '<div class="grid-fields">'
+      + '<div class="field"><label>地址</label><input type="text" data-list="' + i + '" data-k="addr" value="' + escHtml(L.addr) + '"></div>'
+      + '<div class="field"><label>价格（元/月）</label><input type="text" data-list="' + i + '" data-k="price" value="' + escHtml(L.price) + '"></div>'
+      + '</div>'
+      + '<div class="grid-fields">'
+      + '<div class="field"><label>标签（用逗号隔开）</label><input type="text" data-list="' + i + '" data-k="tags" value="' + escHtml((L.tags || []).join('，')) + '"></div>'
+      + '<div class="field"><label>占位图标（未上传照片时显示）</label><input type="text" data-list="' + i + '" data-k="emoji" value="' + escHtml(L.emoji || '🏠') + '" maxlength="4"></div>'
+      + '</div>'
+      + '</div>';
+  }
+  function renderListingsEditor() {
+    var box = $('listingsEditor');
+    if (!state.listings.length) { box.innerHTML = '<div class="empty">还没有房源，点下面按钮添加</div>'; return; }
+    box.innerHTML = state.listings.map(listingEditorHtml).join('');
+  }
+  $('listingsEditor').addEventListener('input', function (e) {
+    var t = e.target;
+    if (t.dataset.list == null) return;
+    var i = +t.dataset.list, k = t.dataset.k;
+    if (k === 'tags') {
+      state.listings[i].tags = t.value.split(/[,，、]+/).map(function (s) { return s.trim(); }).filter(Boolean);
+    } else if (k === 'price') {
+      state.listings[i].price = t.value.replace(/[¥￥\s]/g, '');
+    } else {
+      state.listings[i][k] = t.value;
+    }
+    schedulePreview();
+  });
+  $('listingsEditor').addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('button[data-act]') : null;
+    if (!btn) return;
+    var i = +btn.dataset.idx, act = btn.dataset.act;
+    if (act === 'up' && i > 0) {
+      var tmp = state.listings[i - 1]; state.listings[i - 1] = state.listings[i]; state.listings[i] = tmp;
+    } else if (act === 'down' && i < state.listings.length - 1) {
+      var tmp2 = state.listings[i + 1]; state.listings[i + 1] = state.listings[i]; state.listings[i] = tmp2;
+    } else if (act === 'del') {
+      if (!confirm('确定删除这套房源吗？')) return;
+      state.listings.splice(i, 1);
+    } else if (act === 'rmphoto') {
+      state.listings[i].photo = '';
+    }
+    renderListingsEditor();
+    schedulePreview();
+  });
+  $('listingsEditor').addEventListener('change', function (e) {
+    var t = e.target;
+    if (t.dataset.photo == null) return;
+    var i = +t.dataset.photo;
+    var file = t.files && t.files[0];
+    if (!file) return;
+    toast('正在压缩图片…');
+    compressImage(file, 1280, 0.8, 'image/jpeg').then(function (url) {
+      state.listings[i].photo = url;
+      renderListingsEditor();
+      schedulePreview();
+      toast('照片已添加 ✅');
+    }, function (err) { alert('图片处理失败：' + err.message); });
+  });
+  $('addListing').addEventListener('click', function () {
+    state.listings.push({
+      title: '新上房源 · 待填写', size: '50㎡ · 中楼层', addr: '📍 南京 · 区域待填写',
+      price: '2,000', tags: ['近地铁', '可押一付一'], emoji: '🏠', photo: ''
+    });
+    renderListingsEditor();
+    schedulePreview();
+    var box = $('listingsEditor');
+    if (box.lastElementChild) box.lastElementChild.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
+  // ---------------- 评价 ----------------
+  function reviewEditorHtml(r, i, n) {
+    return '<div class="item-card">'
+      + '<div class="item-head"><b>评价 ' + (i + 1) + '</b><div class="item-acts">'
+      + '<button class="icon-btn" data-act="up" data-idx="' + i + '" type="button" ' + (i === 0 ? 'disabled' : '') + '>↑</button>'
+      + '<button class="icon-btn" data-act="down" data-idx="' + i + '" type="button" ' + (i === n - 1 ? 'disabled' : '') + '>↓</button>'
+      + '<button class="icon-btn danger" data-act="del" data-idx="' + i + '" type="button">✕ 删除</button>'
+      + '</div></div>'
+      + '<div class="field"><label>评价内容</label><textarea data-rev="' + i + '" data-k="text" rows="2">' + escHtml(r.text) + '</textarea></div>'
+      + '<div class="grid-3">'
+      + '<div class="field"><label>头像字</label><input type="text" data-rev="' + i + '" data-k="initial" value="' + escHtml(r.initial) + '" maxlength="2"></div>'
+      + '<div class="field"><label>称呼</label><input type="text" data-rev="' + i + '" data-k="name" value="' + escHtml(r.name) + '"></div>'
+      + '<div class="field"><label>身份</label><input type="text" data-rev="' + i + '" data-k="role" value="' + escHtml(r.role) + '"></div>'
+      + '</div></div>';
+  }
+  function renderReviewsEditor() {
+    var box = $('reviewsEditor');
+    if (!state.reviews.length) { box.innerHTML = '<div class="empty">还没有评价</div>'; return; }
+    box.innerHTML = state.reviews.map(reviewEditorHtml).join('');
+  }
+  $('reviewsEditor').addEventListener('input', function (e) {
+    var t = e.target;
+    if (t.dataset.rev == null) return;
+    state.reviews[+t.dataset.rev][t.dataset.k] = t.value;
+    schedulePreview();
+  });
+  $('reviewsEditor').addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('button[data-act]') : null;
+    if (!btn) return;
+    var i = +btn.dataset.idx, act = btn.dataset.act;
+    if (act === 'up' && i > 0) { var tmp = state.reviews[i - 1]; state.reviews[i - 1] = state.reviews[i]; state.reviews[i] = tmp; }
+    else if (act === 'down' && i < state.reviews.length - 1) { var tmp2 = state.reviews[i + 1]; state.reviews[i + 1] = state.reviews[i]; state.reviews[i] = tmp2; }
+    else if (act === 'del') { if (!confirm('确定删除这条评价吗？')) return; state.reviews.splice(i, 1); }
+    renderReviewsEditor();
+    schedulePreview();
+  });
+  $('addReview').addEventListener('click', function () {
+    state.reviews.push({ text: '', name: '', role: '', initial: '' });
+    renderReviewsEditor();
+    schedulePreview();
+    var box = $('reviewsEditor');
+    if (box.lastElementChild) box.lastElementChild.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
+  // ---------------- 问答 ----------------
+  function faqEditorHtml(f, i, n) {
+    return '<div class="item-card">'
+      + '<div class="item-head"><b>问答 ' + (i + 1) + '</b><div class="item-acts">'
+      + '<button class="icon-btn" data-act="up" data-idx="' + i + '" type="button" ' + (i === 0 ? 'disabled' : '') + '>↑</button>'
+      + '<button class="icon-btn" data-act="down" data-idx="' + i + '" type="button" ' + (i === n - 1 ? 'disabled' : '') + '>↓</button>'
+      + '<button class="icon-btn danger" data-act="del" data-idx="' + i + '" type="button">✕ 删除</button>'
+      + '</div></div>'
+      + '<div class="field"><label>问题</label><input type="text" data-faq="' + i + '" data-k="q" value="' + escHtml(f.q) + '"></div>'
+      + '<div class="field"><label>回答</label><textarea data-faq="' + i + '" data-k="a" rows="2">' + escHtml(f.a) + '</textarea></div>'
+      + '</div>';
+  }
+  function renderFaqsEditor() {
+    var box = $('faqsEditor');
+    if (!state.faqs.length) { box.innerHTML = '<div class="empty">还没有问答</div>'; return; }
+    box.innerHTML = state.faqs.map(faqEditorHtml).join('');
+  }
+  $('faqsEditor').addEventListener('input', function (e) {
+    var t = e.target;
+    if (t.dataset.faq == null) return;
+    state.faqs[+t.dataset.faq][t.dataset.k] = t.value;
+    schedulePreview();
+  });
+  $('faqsEditor').addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('button[data-act]') : null;
+    if (!btn) return;
+    var i = +btn.dataset.idx, act = btn.dataset.act;
+    if (act === 'up' && i > 0) { var tmp = state.faqs[i - 1]; state.faqs[i - 1] = state.faqs[i]; state.faqs[i] = tmp; }
+    else if (act === 'down' && i < state.faqs.length - 1) { var tmp2 = state.faqs[i + 1]; state.faqs[i + 1] = state.faqs[i]; state.faqs[i] = tmp2; }
+    else if (act === 'del') { if (!confirm('确定删除这条问答吗？')) return; state.faqs.splice(i, 1); }
+    renderFaqsEditor();
+    schedulePreview();
+  });
+  $('addFaq').addEventListener('click', function () {
+    state.faqs.push({ q: '', a: '' });
+    renderFaqsEditor();
+    schedulePreview();
+    var box = $('faqsEditor');
+    if (box.lastElementChild) box.lastElementChild.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
+  // ---------------- 联系 ----------------
+  function updateQrPrev() {
+    var box = $('qrPrev');
+    if (state.qr) box.innerHTML = '<img src="' + state.qr + '" alt="二维码">';
+    else box.textContent = '暂无二维码';
+  }
+  function initContact() {
+    bindField('f-wechat', function () { return state.wechat; }, function (v) { state.wechat = v; });
+    bindField('f-phone', function () { return state.phone; }, function (v) { state.phone = v; });
+    bindField('f-note', function () { return state.note; }, function (v) { state.note = v; });
+    $('qrFile').addEventListener('change', function (e) {
+      var file = e.target.files && e.target.files[0];
+      if (!file) return;
+      toast('正在处理二维码…');
+      compressImage(file, 600, 0.95, 'image/png').then(function (url) {
+        state.qr = url; updateQrPrev(); schedulePreview();
+        toast('二维码已更新 ✅');
+      }, function (err) { alert('图片处理失败：' + err.message); });
+      e.target.value = '';
+    });
+    $('qrClear').addEventListener('click', function () {
+      state.qr = ''; updateQrPrev(); schedulePreview();
+    });
+    updateQrPrev();
+  }
+
+  // ============================================================
+  //  发布 / 下载 / 令牌
+  // ============================================================
+  function buildSiteDataJs(data) {
+    return '/* 本文件由编辑器自动生成 —— 建议用 editor.html 修改内容，不要手改本文件 */\n'
+      + 'window.SITE_DATA = ' + JSON.stringify(data, null, 2) + ';\n';
+  }
+  function b64EncodeUnicode(str) {
+    var bytes = new TextEncoder().encode(str);
+    var bin = '';
+    var chunk = 0x8000;
+    for (var i = 0; i < bytes.length; i += chunk) {
+      bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+    }
+    return btoa(bin);
+  }
+  function getToken() { try { return localStorage.getItem(STORAGE_TOKEN) || ''; } catch (e) { return ''; } }
+  function refreshTokenState() {
+    var t = getToken();
+    $('tokenState').textContent = t ? ('✅ 已配置发布令牌（' + t.slice(0, 10) + '…）') : '未配置';
+  }
+  $('btnSaveToken').addEventListener('click', function () {
+    var v = $('f-token').value.trim();
+    if (!v) { toast('请先粘贴令牌'); return; }
+    try { localStorage.setItem(STORAGE_TOKEN, v); } catch (e) {}
+    $('f-token').value = '';
+    refreshTokenState();
+    toast('令牌已保存 ✅');
+  });
+  $('btnClearToken').addEventListener('click', function () {
+    try { localStorage.removeItem(STORAGE_TOKEN); } catch (e) {}
+    refreshTokenState();
+    toast('已清除令牌');
+  });
+
+  function ghRequest(method, path, token, body) {
+    return fetch('https://api.github.com/repos/' + GH.owner + '/' + GH.repo + path, {
+      method: method,
+      headers: {
+        'Authorization': 'Bearer ' + token,
+        'Accept': 'application/vnd.github+json',
+        'Content-Type': 'application/json'
+      },
+      body: body ? JSON.stringify(body) : undefined
+    });
+  }
+
+  $('btnPublish').addEventListener('click', function () {
+    var token = getToken();
+    if (!token) { switchTab('publish'); toast('请先配置发布令牌（见「发布」页说明）'); return; }
+    var btn = $('btnPublish');
+    var oldText = btn.textContent;
+    btn.disabled = true; btn.textContent = '⏳ 发布中…';
+    log('— ' + new Date().toLocaleTimeString() + ' 开始发布 …');
+    var content = buildSiteDataJs(state);
+    var sha = null;
+
+    ghRequest('GET', '/contents/' + GH.path + '?ref=' + GH.branch, token).then(function (r) {
+      if (r.status === 200) return r.json().then(function (j) { sha = j.sha; });
+      if (r.status === 404) return null;
+      throw new Error('读取线上文件失败（HTTP ' + r.status + '）');
+    }).then(function () {
+      var body = { message: 'content: 通过编辑器更新网站内容', content: b64EncodeUnicode(content), branch: GH.branch };
+      if (sha) body.sha = sha;
+      return ghRequest('PUT', '/contents/' + GH.path, token, body);
+    }).then(function (r) {
+      if (r.status === 409) {
+        return ghRequest('GET', '/contents/' + GH.path + '?ref=' + GH.branch, token).then(function (r2) {
+          if (r2.status !== 200) throw new Error('发布冲突，请稍后重试');
+          return r2.json().then(function (j) {
+            return ghRequest('PUT', '/contents/' + GH.path, token, {
+              message: 'content: 通过编辑器更新网站内容', content: b64EncodeUnicode(content), branch: GH.branch, sha: j.sha
+            });
+          });
+        });
+      }
+      return r;
+    }).then(function (r) {
+      if (!r.ok) { return r.text().then(function (t) { throw new Error('发布失败（HTTP ' + r.status + '）：' + t.slice(0, 160)); }); }
+      saveDraft();
+      log('✅ ' + new Date().toLocaleTimeString() + ' 发布成功！约 1 分钟后线上生效。');
+      toast('✅ 已发布！约 1 分钟后线上生效');
+    }).catch(function (err) {
+      log('❌ ' + err.message);
+      toast('发布失败：' + err.message);
+      if (/401|403/.test(err.message)) {
+        switchTab('publish');
+        log('提示：令牌无效或权限不足。请检查 Contents 权限是否为 Read and write，或重新生成令牌。');
+      }
+    }).then(function () {
+      btn.disabled = false; btn.textContent = oldText;
+    });
+  });
+
+  $('btnDownload').addEventListener('click', function () {
+    var content = buildSiteDataJs(state);
+    var blob = new Blob([content], { type: 'text/javascript;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'site-data.js';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+    toast('已下载 site-data.js');
+  });
+
+  $('btnResetDraft').addEventListener('click', function () {
+    if (!confirm('确定放弃所有未发布的修改，恢复为线上版本吗？')) return;
+    try { localStorage.removeItem(STORAGE_DRAFT); } catch (e) {}
+    state = clone(window.SITE_DATA || {});
+    state.stats = state.stats || []; state.listings = state.listings || [];
+    state.reviews = state.reviews || []; state.faqs = state.faqs || []; state.cycleAreas = state.cycleAreas || [];
+    initAll();
+    toast('已恢复为线上版本');
+  });
+
+  // ============================================================
+  //  初始化
+  // ============================================================
+  function initAll() {
+    initBasic();
+    renderStatsEditor();
+    renderListingsEditor();
+    renderReviewsEditor();
+    renderFaqsEditor();
+    initContact();
+    refreshTokenState();
+    updateAvatarPrev();
+    $('saveState').textContent = draftLoaded ? '已载入上次草稿' : '已载入线上版本';
+  }
+
+  initAll();
+  setTimeout(pushPreview, 350);
+})();
+</script>
+</body>
+</html>

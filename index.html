@@ -8,13 +8,9 @@
 <title>陈宇 · 南京租房 | 真实房源 免费带看</title>
 
 <!-- ============================================================
-     占位内容速查（用 Ctrl+F 搜“占位”可定位全部替换点）：
-     1. 姓名 / 头像 / 微信号 / 电话 → 首屏与底部联系区
-     2. 从业年限 / 成交数据 → “信任数据”区
-     3. 房源信息与照片 → “精选房源”区
-     4. 客户评价 → “他们这样说”区
-     5. 微信二维码 → 底部联系区（用真实二维码图片替换）
-     6. 上线分享图 og:image → 部署后补填完整网址
+     页面内容全部来自 site-data.js（同目录）。
+     想改内容 → 打开 editor.html 可视化编辑器，改完一键发布。
+     本文件是模板：一般不需要动它。
      ============================================================ -->
 
 <!-- 微信/社交分享信息（og:image 部署后填完整网址，如 https://xxx.com/share.jpg）-->
@@ -110,7 +106,6 @@ body::after{
 .avatar-in{width:100%;height:100%;border-radius:50%;overflow:hidden;
   background:radial-gradient(circle at 30% 25%,#3b3b6e,#14142e 70%);
   display:grid;place-items:center;font-size:36px;font-weight:800;color:rgba(255,255,255,.9)}
-/* 占位：替换为真实头像照片 → 把 .avatar-in 里的“陈”字换成 <img src="头像.jpg" style="width:100%;height:100%;object-fit:cover"> */
 .avatar-in img{width:100%;height:100%;object-fit:cover}
 .hero h1{font-size:34px;font-size:clamp(34px,9vw,46px);line-height:1.25;font-weight:800;letter-spacing:.5px;
   background:linear-gradient(115deg,#fff 20%,#c4b5fd 45%,#7dd3fc 70%,#fff 90%);
@@ -270,8 +265,7 @@ details .a{padding:0 18px 16px;font-size:13.5px;color:var(--ink2);line-height:1.
 .qr{width:172px;height:172px;margin:24px auto 8px;border-radius:18px;background:#fff;padding:10px;
   box-shadow:0 12px 30px rgba(0,0,0,.45);position:relative}
 .qr .qr-in{width:100%;height:100%;border-radius:10px;position:relative;
-  display:grid;place-items:center;color:rgba(20,20,40,.55);font-size:12.5px;font-weight:600;text-align:center}
-/* 占位：装饰性伪二维码，正式版删除 .qr-in 里的文字，改成 <img src="微信二维码.png" style="width:100%;height:100%;object-fit:cover"> */
+  display:grid;place-items:center;color:rgba(20,20,40,.55);font-size:12.5px;font-weight:600;text-align:center;overflow:hidden}
 .qr .qr-in img{width:100%;height:100%;object-fit:cover;border-radius:10px}
 .qr .qr-in .qr-txt{position:relative;z-index:1}
 .qr .qr-in::before{content:"";position:absolute;top:0;left:0;right:0;bottom:0;opacity:.55;
@@ -313,12 +307,10 @@ footer .heart{color:#f472b6}
 .reveal.visible{opacity:1;transform:none}
 
 /* ---------- 兼容性兜底 ---------- */
-/* 老内核不支持 flex gap 时的间距兜底 */
 @supports not (gap: 0px){
   .chip b{margin-left:6px}
   .copy-btn,.call-btn{letter-spacing:0}
 }
-/* 老内核不支持背景裁剪文字时，恢复可见文字色 */
 @supports not ((-webkit-background-clip:text) or (background-clip:text)){
   .hero h1,.eyebrow,.stat .num,.cycle .word,.price b{background:none;color:#fff;-webkit-text-fill-color:initial}
   .eyebrow{color:#a78bfa}
@@ -326,20 +318,15 @@ footer .heart{color:#f472b6}
   .cycle .word{color:#67e8f9}
   .price b{color:#67e8f9}
 }
-/* 老内核不支持毛玻璃时，导航栏改用实色底，保证可读 */
 @supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
   .nav{background:rgba(10,10,26,.95)}
 }
-/* 老内核不支持 mask 时，降低二维码装饰网格浓度 */
 @supports not ((-webkit-mask-image:none) or (mask-image:none)){
   .qr .qr-in::before{opacity:.25}
 }
-
-/* 手机端性能优化：缩小极光模糊半径 */
 @media (max-width:600px){
   .orb{filter:blur(60px);-webkit-filter:blur(60px)}
 }
-
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .reveal{opacity:1;transform:none}
@@ -355,7 +342,7 @@ footer .heart{color:#f472b6}
 
 <!-- 顶部导航 -->
 <nav class="nav">
-  <a class="brand" href="#top"><span class="dot"><span>陈</span></span>南京租房 · 陈宇</a>
+  <a class="brand" href="#top"><span class="dot"><span id="brandChar">陈</span></span><span id="brandName">南京租房 · 陈宇</span></a>
   <div class="nav-links">
     <a href="#listings">房源</a>
     <a href="#services" class="hide-sm">服务</a>
@@ -374,13 +361,11 @@ footer .heart{color:#f472b6}
       <span class="chip"><span class="fc-ic">🚶</span><b>免费带看</b></span>
     </div>
 
-    <!-- 占位：替换为朋友真实头像照片 -->
-    <div class="avatar"><div class="avatar-in">陈</div></div>
+    <div class="avatar"><div class="avatar-in" id="avatarBox">陈</div></div>
 
-    <h1>在南京<br>找到那个「家」</h1>
+    <h1 id="heroH1">在南京<br>找到那个「家」</h1>
 
-    <!-- 占位：替换为朋友真实姓名与一句话定位 -->
-    <p class="name-line">你好，我是 <b>陈宇</b> · 南京租房顾问 · 从业 <b>6</b> 年</p>
+    <p class="name-line" id="nameLine">你好，我是 <b>陈宇</b> · 南京租房顾问 · 从业 <b>6</b> 年</p>
     <p class="cycle">正在帮你找 <span class="word" id="cycleWord">鼓楼</span> 的房源…</p>
 
     <div class="hero-cta">
@@ -390,96 +375,25 @@ footer .heart{color:#f472b6}
 
     <div class="float-chip fc-1"><span class="fc-ic">🏠</span>真实在租房源</div>
     <div class="float-chip fc-2"><span class="fc-ic">👥</span>1200+ 租客的选择</div>
-    <div class="float-chip fc-3"><span class="fc-ic">📍</span>鼓楼 · 一室一厅 ¥2,800</div>
+    <div class="float-chip fc-3" id="fc3"><span class="fc-ic">📍</span>鼓楼 · 一室一厅 ¥2,800</div>
   </header>
 
   <!-- ================= 信任数据 ================= -->
-  <!-- 占位：数字请按朋友真实数据修改 -->
   <section>
-    <div class="stats reveal">
-      <div class="stat"><div class="num"><span class="cnt" data-to="6">0</span><span class="suffix">年</span></div><div class="lbl">从业经验</div></div>
-      <div class="stat"><div class="num"><span class="cnt" data-to="1200">0</span><span class="suffix">+</span></div><div class="lbl">服务租客</div></div>
-      <div class="stat"><div class="num"><span class="cnt" data-to="8">0</span><span class="suffix">区</span></div><div class="lbl">覆盖区域</div></div>
-      <div class="stat"><div class="num"><span class="cnt" data-to="0">0</span><span class="suffix">差价</span></div><div class="lbl">服务承诺</div></div>
-    </div>
+    <div class="stats reveal" id="statsBox"></div>
   </section>
 
   <!-- ================= 精选房源 ================= -->
-  <!-- 占位：替换为朋友手上的真实房源（照片把 .photo 背景改成图片即可） -->
   <section id="listings">
     <div class="sec-head reveal">
       <span class="eyebrow">Featured Listings</span>
       <h2>精选房源</h2>
       <p>每周更新 · 全部真实在租 · 价格透明</p>
     </div>
-
-    <div class="listing reveal">
-      <!-- 占位：真实照片 → <div class="photo p1" style="background:url('房源1.jpg') center/cover"> -->
-      <div class="photo p1">
-        <span class="tag">实拍图 · 待替换</span>
-        <span class="emoji">🏠</span>
-        <span class="addr">📍 鼓楼区 · 湖南路附近</span>
-      </div>
-      <div class="listing-body">
-        <div class="listing-title"><h3>一室一厅 · 精装修</h3><span style="font-size:12.5px;color:var(--ink3)">45㎡ · 3/6层</span></div>
-        <div class="tags"><span>🚇 近1号线</span><span>🛋️ 家电齐全</span><span>📝 押一付一</span></div>
-        <div class="listing-foot">
-          <div class="price"><b>¥2,800</b> /月</div>
-          <a class="mini-btn" href="#contact">微信咨询</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="listing reveal">
-      <div class="photo p2">
-        <span class="tag">实拍图 · 待替换</span>
-        <span class="emoji">🛋️</span>
-        <span class="addr">📍 建邺区 · 河西万达旁</span>
-      </div>
-      <div class="listing-body">
-        <div class="listing-title"><h3>两室一厅 · 白领首选</h3><span style="font-size:12.5px;color:var(--ink3)">78㎡ · 中高楼层</span></div>
-        <div class="tags"><span>🚇 近2号线</span><span>💼 通勤便利</span><span>🌅 采光极佳</span></div>
-        <div class="listing-foot">
-          <div class="price"><b>¥4,500</b> /月</div>
-          <a class="mini-btn" href="#contact">微信咨询</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="listing reveal">
-      <div class="photo p3">
-        <span class="tag">实拍图 · 待替换</span>
-        <span class="emoji">🪟</span>
-        <span class="addr">📍 江宁区 · 大学城板块</span>
-      </div>
-      <div class="listing-body">
-        <div class="listing-title"><h3>单室套 · 拎包入住</h3><span style="font-size:12.5px;color:var(--ink3)">35㎡ · 独立厨卫</span></div>
-        <div class="tags"><span>🎓 学生友好</span><span>📆 可短租</span><span>🧺 含洗衣机</span></div>
-        <div class="listing-foot">
-          <div class="price"><b>¥1,800</b> /月</div>
-          <a class="mini-btn" href="#contact">微信咨询</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="listing reveal">
-      <div class="photo p4">
-        <span class="tag">实拍图 · 待替换</span>
-        <span class="emoji">🌇</span>
-        <span class="addr">📍 雨花台区 · 软件大道</span>
-      </div>
-      <div class="listing-body">
-        <div class="listing-title"><h3>两室两厅 · 近软件谷</h3><span style="font-size:12.5px;color:var(--ink3)">88㎡ · 电梯房</span></div>
-        <div class="tags"><span>💻 程序员聚集</span><span>🚇 近S3号线</span><span>🅿️ 好停车</span></div>
-        <div class="listing-foot">
-          <div class="price"><b>¥3,900</b> /月</div>
-          <a class="mini-btn" href="#contact">微信咨询</a>
-        </div>
-      </div>
-    </div>
+    <div id="listingsBox"></div>
   </section>
 
-  <!-- ================= 服务内容 ================= -->
+  <!-- ================= 服务内容（固定模板） ================= -->
   <section id="services">
     <div class="sec-head reveal">
       <span class="eyebrow">Services</span>
@@ -496,7 +410,7 @@ footer .heart{color:#f472b6}
     </div>
   </section>
 
-  <!-- ================= 服务流程 ================= -->
+  <!-- ================= 服务流程（固定模板） ================= -->
   <section>
     <div class="sec-head reveal">
       <span class="eyebrow">Process</span>
@@ -511,27 +425,12 @@ footer .heart{color:#f472b6}
   </section>
 
   <!-- ================= 客户评价 ================= -->
-  <!-- 占位：替换为朋友的真实客户评价 -->
   <section id="reviews">
     <div class="sec-head reveal">
       <span class="eyebrow">Reviews</span>
       <h2>他们这样说</h2>
     </div>
-    <div class="t-card reveal">
-      <div class="stars">★★★★★</div>
-      <p>从看房到搬家只用了三天，合同帮我一条条把关，押金条款写得特别清楚，很放心。</p>
-      <div class="who"><span class="fa">张</span><span class="nm"><b>张同学</b>南京大学 · 研二</span></div>
-    </div>
-    <div class="t-card reveal">
-      <div class="stars">★★★★★</div>
-      <p>加微信半小时就发了 6 套真实房源，第二天看房直接定下来了，效率没得说。</p>
-      <div class="who"><span class="fa">刘</span><span class="nm"><b>刘先生</b>软件谷 · 工程师</span></div>
-    </div>
-    <div class="t-card reveal">
-      <div class="stars">★★★★★</div>
-      <p>退租的时候押金当天到账，全程帮着和房东沟通，下次租房还找他。</p>
-      <div class="who"><span class="fa">王</span><span class="nm"><b>王女士</b>鼓楼区 · 租客</span></div>
-    </div>
+    <div id="reviewsBox"></div>
   </section>
 
   <!-- ================= 常见问题 ================= -->
@@ -540,22 +439,7 @@ footer .heart{color:#f472b6}
       <span class="eyebrow">FAQ</span>
       <h2>常见问题</h2>
     </div>
-    <details class="reveal">
-      <summary>中介费怎么收？<span class="arr">▾</span></summary>
-      <div class="a">透明报价，成交后一次性收取（通常为半个月租金），签约前书面确认，无任何隐形费用。<!-- 占位：按实际收费政策修改 --></div>
-    </details>
-    <details class="reveal">
-      <summary>押金好退吗？<span class="arr">▾</span></summary>
-      <div class="a">签约时逐项写明押金退还条款，退租时陪同验房，正常损耗全额退还。</div>
-    </details>
-    <details class="reveal">
-      <summary>支持短租吗？<span class="arr">▾</span></summary>
-      <div class="a">部分房源支持 3 个月起租，加微信备注需求，我会优先筛选。</div>
-    </details>
-    <details class="reveal">
-      <summary>能开发票吗？<span class="arr">▾</span></summary>
-      <div class="a">可以协助对接房东或公司开具租房发票，具体加微信详聊。</div>
-    </details>
+    <div id="faqBox"></div>
   </section>
 
   <!-- ================= 联系区 ================= -->
@@ -566,78 +450,215 @@ footer .heart{color:#f472b6}
       <p class="sub">不打扰式服务：先发房源，看中再约看</p>
 
       <div class="qr">
-        <!-- 占位：替换为真实微信二维码图片 -->
-        <div class="qr-in"><span class="qr-txt">微信二维码<br>（待替换）</span></div>
+        <div class="qr-in" id="qrBox"><span class="qr-txt">微信二维码<br>（待替换）</span></div>
       </div>
       <p class="hint">长按保存 → 微信扫一扫添加</p>
 
       <div class="row">
-        <!-- 占位：替换为真实微信号 -->
-        <span class="id-pill"><span class="w">微信号</span>nj-zufang-chen</span>
+        <span class="id-pill"><span class="w">微信号</span><span id="wechatTxt">nj-zufang-chen</span></span>
         <button class="copy-btn" id="copyBtn">📋 复制</button>
       </div>
       <div class="row">
-        <!-- 占位：替换为真实电话 -->
-        <span class="id-pill"><span class="w">电话</span>138-0000-0000</span>
-        <a class="call-btn" href="tel:13800000000">📞 一键拨打</a>
+        <span class="id-pill"><span class="w">电话</span><span id="phoneTxt">138-0000-0000</span></span>
+        <a class="call-btn" id="callBtn" href="tel:13800000000">📞 一键拨打</a>
       </div>
 
-      <p class="note">看房时间 9:00–21:00 · 全城免费带看 · 24 小时内必回复</p>
+      <p class="note" id="noteTxt">看房时间 9:00–21:00 · 全城免费带看 · 24 小时内必回复</p>
     </div>
   </section>
 
   <footer>
-    <!-- 占位：正式上线前，删除下一行“占位”提示 -->
     <p style="color:var(--ink3)">* 页面内容为占位示例，正式上线前请替换为真实信息</p>
-    陈宇 · 南京租房顾问 · 真实房源 · 收费透明<br>
+    <span id="ftName">陈宇 · 南京租房顾问 · 真实房源 · 收费透明</span><br>
     用心帮每一位在南京打拼的人，找到那个家 <span class="heart">♥</span>
+    <p style="margin-top:10px"><a href="editor.html" style="color:var(--ink3);text-decoration:underline">✏️ 内容管理</a></p>
   </footer>
 </main>
 
 <div id="toast">已复制微信号 ✅</div>
 
+<script src="site-data.js"></script>
 <script>
-/* ---------- 滚动出现 ---------- */
-var io = new IntersectionObserver(function(es){
-  es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target);} });
-},{threshold:.12});
-document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+(function(){
+  'use strict';
+  var D = window.SITE_DATA || null;
 
-/* ---------- 数字滚动 ---------- */
-var cio = new IntersectionObserver(function(es){
-  es.forEach(function(e){
-    if(!e.isIntersecting) return;
-    var el=e.target,to=+el.dataset.to,t0=performance.now(),dur=1400;
-    var tick=function(t){var p=Math.min((t-t0)/dur,1),ease=1-Math.pow(1-p,3);
-      el.textContent=Math.round(to*ease).toLocaleString();
-      if(p<1)requestAnimationFrame(tick);};
-    requestAnimationFrame(tick);cio.unobserve(el);
-  });
-},{threshold:.5});
-document.querySelectorAll('.cnt').forEach(function(el){cio.observe(el);});
-
-/* ---------- 区域轮播 ---------- */
-var words=['鼓楼','建邺','江宁','雨花台','栖霞','浦口'];
-var wi=0,cw=document.getElementById('cycleWord');
-setInterval(function(){cw.classList.add('swap');setTimeout(function(){wi=(wi+1)%words.length;cw.textContent=words[wi];cw.classList.remove('swap');},350);},2200);
-
-/* ---------- 复制微信号 ---------- */
-var toast=document.getElementById('toast'),toastTimer;
-function showToast(msg){toast.textContent=msg;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(function(){toast.classList.remove('show');},1800);}
-document.getElementById('copyBtn').addEventListener('click',function(){
-  var id='nj-zufang-chen'; /* 占位：与上方微信号保持一致 */
-  function fallback(){
-    var ta=document.createElement('textarea');ta.value=id;ta.style.position='fixed';ta.style.opacity='0';
-    document.body.appendChild(ta);ta.focus();ta.select();
-    var done=false;
-    try{done=document.execCommand('copy');}catch(err){}
-    ta.remove();
-    showToast(done?'已复制微信号 ✅':'请手动复制：'+id);
+  function esc(s){
+    return String(s == null ? '' : s)
+      .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+      .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
   }
-  if(navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText(id).then(function(){showToast('已复制微信号 ✅');},fallback);
-  }else{fallback();}
-});
+  function $(id){ return document.getElementById(id); }
+
+  var cycleTimer = null, cycleWords = [], cycleIndex = 0;
+
+  function renderAll(d){
+    if(!d) return;
+    D = d;
+    var name = String(d.name || '陈宇').replace(/^\s+|\s+$/g,'');
+    document.title = name + ' · 南京租房 | 真实房源 免费带看';
+    var ogt = document.querySelector('meta[property="og:title"]');
+    if(ogt) ogt.setAttribute('content', name + ' · ' + (d.role || '南京靠谱租房顾问'));
+
+    /* 品牌 & 首屏 */
+    $('brandChar').textContent = name.charAt(0) || '租';
+    $('brandName').textContent = '南京租房 · ' + name;
+    var avatarBox = $('avatarBox');
+    if(d.avatar){ avatarBox.innerHTML = '<img src="' + esc(d.avatar) + '" alt="头像">'; }
+    else { avatarBox.textContent = name.charAt(0) || '租'; }
+    $('heroH1').innerHTML = esc(d.headline1 || '') + '<br>' + esc(d.headline2 || '');
+    $('nameLine').innerHTML = '你好，我是 <b>' + esc(name) + '</b> · ' + esc(d.role || '') + ' · 从业 <b>' + esc(d.years || 0) + '</b> 年';
+
+    /* 轮播区域 */
+    cycleWords = (d.cycleAreas && d.cycleAreas.length) ? d.cycleAreas : ['鼓楼'];
+    cycleIndex = 0;
+    var cw = $('cycleWord');
+    cw.classList.remove('swap');
+    cw.textContent = cycleWords[0];
+    if(cycleTimer) clearInterval(cycleTimer);
+    cycleTimer = setInterval(function(){
+      cw.classList.add('swap');
+      setTimeout(function(){
+        cycleIndex = (cycleIndex + 1) % cycleWords.length;
+        cw.textContent = cycleWords[cycleIndex];
+        cw.classList.remove('swap');
+      }, 350);
+    }, 2200);
+
+    /* 信任数据 */
+    var stats = d.stats || [], sh = '';
+    for(var i=0;i<stats.length;i++){
+      var s = stats[i];
+      var n = Number(s.num); if(!isFinite(n)) n = 0;
+      sh += '<div class="stat"><div class="num"><span class="cnt" data-to="' + n + '">0</span><span class="suffix">' + esc(s.suffix || '') + '</span></div><div class="lbl">' + esc(s.label || '') + '</div></div>';
+    }
+    $('statsBox').innerHTML = sh;
+
+    /* 精选房源 */
+    var ls = d.listings || [], lh = '';
+    for(var j=0;j<ls.length;j++){
+      var L = ls[j];
+      var hasPhoto = !!L.photo;
+      var pc = 'p' + ((j % 4) + 1);
+      var style = hasPhoto ? ' style="background:url(\'' + L.photo + '\') center/cover no-repeat"' : '';
+      var tagTxt = hasPhoto ? '实拍图' : '实拍图 · 待替换';
+      var tags = '';
+      for(var k=0;k<(L.tags||[]).length;k++){ tags += '<span>' + esc(L.tags[k]) + '</span>'; }
+      lh += '<div class="listing reveal">'
+        + '<div class="photo ' + pc + '"' + style + '>'
+        +   '<span class="tag">' + tagTxt + '</span>'
+        +   (hasPhoto ? '' : '<span class="emoji">' + esc(L.emoji || '🏠') + '</span>')
+        +   '<span class="addr">' + esc(L.addr || '') + '</span>'
+        + '</div>'
+        + '<div class="listing-body">'
+        +   '<div class="listing-title"><h3>' + esc(L.title || '') + '</h3><span style="font-size:12.5px;color:var(--ink3)">' + esc(L.size || '') + '</span></div>'
+        +   '<div class="tags">' + tags + '</div>'
+        +   '<div class="listing-foot"><div class="price"><b>¥' + esc(L.price || '') + '</b> /月</div><a class="mini-btn" href="#contact">微信咨询</a></div>'
+        + '</div>'
+        + '</div>';
+    }
+    $('listingsBox').innerHTML = lh;
+
+    /* 首屏漂浮气泡（取第一套房源） */
+    var fc3 = $('fc3');
+    if(fc3){
+      if(ls.length){
+        fc3.style.display = '';
+        fc3.innerHTML = '<span class="fc-ic">📍</span>' + esc(ls[0].title || '') + ' ¥' + esc(ls[0].price || '');
+      } else { fc3.style.display = 'none'; }
+    }
+
+    /* 客户评价 */
+    var rs = d.reviews || [], rh = '';
+    for(var m=0;m<rs.length;m++){
+      var r = rs[m];
+      var ini = r.initial || (r.name ? r.name.charAt(0) : '客');
+      rh += '<div class="t-card reveal"><div class="stars">★★★★★</div><p>' + esc(r.text || '') + '</p><div class="who"><span class="fa">' + esc(ini) + '</span><span class="nm"><b>' + esc(r.name || '') + '</b>' + esc(r.role || '') + '</span></div></div>';
+    }
+    $('reviewsBox').innerHTML = rh;
+
+    /* 常见问题 */
+    var fs = d.faqs || [], fh = '';
+    for(var q=0;q<fs.length;q++){
+      fh += '<details class="reveal"><summary>' + esc(fs[q].q || '') + '<span class="arr">▾</span></summary><div class="a">' + esc(fs[q].a || '') + '</div></details>';
+    }
+    $('faqBox').innerHTML = fh;
+
+    /* 联系区 */
+    var wechat = d.wechat || '', phone = d.phone || '';
+    $('wechatTxt').textContent = wechat;
+    $('phoneTxt').textContent = phone;
+    $('callBtn').setAttribute('href', 'tel:' + phone.replace(/[^0-9+]/g, ''));
+    if(d.qr){ $('qrBox').innerHTML = '<img src="' + esc(d.qr) + '" alt="微信二维码">'; }
+    else { $('qrBox').innerHTML = '<span class="qr-txt">微信二维码<br>（待替换）</span>'; }
+    $('noteTxt').textContent = d.note || '';
+
+    /* 页脚 */
+    var ft = $('ftName');
+    if(ft) ft.textContent = name + ' · ' + (d.role || '') + ' · 真实房源 · 收费透明';
+
+    bindAnimations();
+  }
+
+  function bindAnimations(){
+    var reveals = document.querySelectorAll('.reveal');
+    if('IntersectionObserver' in window){
+      var io = new IntersectionObserver(function(es){
+        es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); } });
+      }, {threshold:.12});
+      for(var i=0;i<reveals.length;i++){ io.observe(reveals[i]); }
+
+      var counts = document.querySelectorAll('.cnt');
+      var cio = new IntersectionObserver(function(es){
+        es.forEach(function(e){
+          if(!e.isIntersecting) return;
+          var el = e.target, to = +el.dataset.to, t0 = performance.now(), dur = 1400;
+          var tick = function(t){
+            var p = Math.min((t - t0) / dur, 1), ease = 1 - Math.pow(1 - p, 3);
+            el.textContent = Math.round(to * ease).toLocaleString();
+            if(p < 1) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick); cio.unobserve(el);
+        });
+      }, {threshold:.5});
+      for(var j=0;j<counts.length;j++){ cio.observe(counts[j]); }
+    } else {
+      for(var k=0;k<reveals.length;k++){ reveals[k].classList.add('visible'); }
+      var all = document.querySelectorAll('.cnt');
+      for(var q=0;q<all.length;q++){ all[q].textContent = all[q].dataset.to; }
+    }
+  }
+
+  /* ---------- 复制微信号 ---------- */
+  var toast = document.getElementById('toast'), toastTimer;
+  function showToast(msg){
+    toast.textContent = msg; toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 1800);
+  }
+  document.getElementById('copyBtn').addEventListener('click', function(){
+    var id = (D && D.wechat) || '';
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = id; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      var done = false;
+      try { done = document.execCommand('copy'); } catch(err) {}
+      ta.remove();
+      showToast(done ? '已复制微信号 ✅' : '请手动复制：' + id);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(id).then(function(){ showToast('已复制微信号 ✅'); }, fallback);
+    } else { fallback(); }
+  });
+
+  /* ---------- 编辑器实时预览（editor.html 通过 postMessage 推送数据） ---------- */
+  window.addEventListener('message', function(e){
+    if(e.data && e.data.type === 'NR_PREVIEW' && e.data.data){ renderAll(e.data.data); }
+  });
+
+  renderAll(D);
+})();
 </script>
 </body>
 </html>
