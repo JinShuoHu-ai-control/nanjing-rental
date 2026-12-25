@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070712">
+<meta name="description" content="南京靠谱租房顾问，真实房源、收费透明、免费带看，覆盖鼓楼、建邺、江宁、雨花台等区域。扫码加微信，找到你在南京的家。">
+<title>陈宇 · 南京租房 | 真实房源 免费带看</title>
+
+<!-- ============================================================
+     占位内容速查（用 Ctrl+F 搜“占位”可定位全部替换点）：
+     1. 姓名 / 头像 / 微信号 / 电话 → 首屏与底部联系区
+     2. 从业年限 / 成交数据 → “信任数据”区
+     3. 房源信息与照片 → “精选房源”区
+     4. 客户评价 → “他们这样说”区
+     5. 微信二维码 → 底部联系区（用真实二维码图片替换）
+     6. 上线分享图 og:image → 部署后补填完整网址
+     ============================================================ -->
+
+<!-- 微信/社交分享信息（og:image 部署后填完整网址，如 https://xxx.com/share.jpg）-->
+<meta property="og:title" content="陈宇 · 南京靠谱租房顾问">
+<meta property="og:description" content="真实房源 · 收费透明 · 免费带看。扫码加微信，找到你在南京的家。">
+<meta property="og:type" content="website">
+<!-- <meta property="og:image" content="https://你的域名/share.jpg"> -->
+
+<style>
+:root{
+  --bg0:#05050d;
+  --ink:#f5f5fa;
+  --ink2:rgba(235,235,255,.68);
+  --ink3:rgba(235,235,255,.42);
+  --line:rgba(255,255,255,.10);
+  --glass:rgba(255,255,255,.07);
+  --glass2:rgba(255,255,255,.10);
+  --violet:#8b5cf6;
+  --blue:#3b82f6;
+  --cyan:#22d3ee;
+  --pink:#f472b6;
+  --grad:linear-gradient(120deg,#a78bfa 0%,#60a5fa 45%,#22d3ee 100%);
+  --grad-warm:linear-gradient(120deg,#f472b6,#a78bfa);
+  --radius:20px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{
+  background:var(--bg0);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","HarmonyOS Sans SC","Noto Sans CJK SC","Microsoft YaHei UI","Microsoft YaHei",sans-serif;
+  line-height:1.65;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  -webkit-text-size-adjust:100%;
+  text-size-adjust:100%;
+  -webkit-tap-highlight-color:transparent;
+}
+::selection{background:rgba(139,92,246,.45)}
+img{max-width:100%;border:0}
+
+/* ---------- 极光背景 ---------- */
+.aurora{position:fixed;top:0;left:0;right:0;bottom:0;z-index:-3;background:
+  radial-gradient(1200px 800px at 85% -10%,rgba(59,130,246,.16),transparent 60%),
+  radial-gradient(900px 700px at -10% 30%,rgba(139,92,246,.14),transparent 60%),
+  var(--bg0)}
+.orb{position:fixed;z-index:-2;border-radius:50%;filter:blur(90px);-webkit-filter:blur(90px);opacity:.5;mix-blend-mode:screen;will-change:transform}
+.orb-1{width:46vmax;height:46vmax;left:-14vmax;top:-12vmax;background:radial-gradient(circle at 35% 35%,rgba(139,92,246,.55),transparent 65%);animation:drift1 26s ease-in-out infinite alternate}
+.orb-2{width:42vmax;height:42vmax;right:-12vmax;top:18vh;background:radial-gradient(circle at 60% 40%,rgba(34,211,238,.38),transparent 65%);animation:drift2 32s ease-in-out infinite alternate}
+.orb-3{width:38vmax;height:38vmax;left:18vw;bottom:-18vmax;background:radial-gradient(circle at 50% 50%,rgba(244,114,182,.30),transparent 65%);animation:drift3 38s ease-in-out infinite alternate}
+@keyframes drift1{to{transform:translate(9vmax,7vmax) scale(1.15)}}
+@keyframes drift2{to{transform:translate(-8vmax,-6vmax) scale(1.1)}}
+@keyframes drift3{to{transform:translate(-6vmax,-9vmax) scale(1.2)}}
+/* 细腻噪点，提升质感 */
+body::after{
+  content:"";position:fixed;top:0;left:0;right:0;bottom:0;z-index:9;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+}
+
+/* ---------- 布局 ---------- */
+.shell{max-width:560px;margin:0 auto;padding:0 20px}
+
+/* ---------- 顶部悬浮导航 ---------- */
+.nav{position:sticky;top:12px;z-index:50;margin:12px auto;max-width:560px;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px 16px;border-radius:999px;
+  background:rgba(12,12,26,.55);
+  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+  border:1px solid var(--line);box-shadow:0 8px 32px rgba(0,0,0,.35)}
+.brand{display:flex;align-items:center;font-weight:700;font-size:15px;text-decoration:none;color:var(--ink)}
+.brand .dot{width:26px;height:26px;border-radius:9px;background:var(--grad);display:grid;place-items:center;font-size:13px;margin-right:9px;box-shadow:0 0 14px rgba(139,92,246,.55)}
+.brand .dot span{color:#fff;font-weight:800}
+.nav-links{display:flex}
+.nav-links a{color:var(--ink2);text-decoration:none;font-size:13px;padding:6px 10px;margin:0 1px;border-radius:999px;transition:.25s}
+.nav-links a:hover{color:#fff;background:rgba(255,255,255,.08)}
+@media (max-width:400px){.nav-links a.hide-sm{display:none}}
+
+/* ---------- 首屏 ---------- */
+.hero{position:relative;text-align:center;padding:56px 0 8px}
+.hero-badges{display:flex;justify-content:center;flex-wrap:wrap;margin-bottom:26px}
+.chip{display:inline-flex;align-items:center;padding:7px 14px;margin:4px;border-radius:999px;
+  background:var(--glass);border:1px solid var(--line);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  font-size:12.5px;color:var(--ink2);animation:rise .7s both}
+.chip b{color:#fff;font-weight:600}
+.chip:nth-child(2){animation-delay:.1s}.chip:nth-child(3){animation-delay:.2s}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.avatar{width:92px;height:92px;margin:0 auto 18px;border-radius:50%;padding:3px;
+  background:linear-gradient(135deg,#a78bfa,#22d3ee);
+  background:conic-gradient(from 180deg,#a78bfa,#22d3ee,#f472b6,#a78bfa);
+  animation:rise .7s .15s both,spin-ring 10s linear infinite}
+@keyframes spin-ring{to{filter:hue-rotate(360deg)}}
+.avatar-in{width:100%;height:100%;border-radius:50%;overflow:hidden;
+  background:radial-gradient(circle at 30% 25%,#3b3b6e,#14142e 70%);
+  display:grid;place-items:center;font-size:36px;font-weight:800;color:rgba(255,255,255,.9)}
+/* 占位：替换为真实头像照片 → 把 .avatar-in 里的“陈”字换成 <img src="头像.jpg" style="width:100%;height:100%;object-fit:cover"> */
+.avatar-in img{width:100%;height:100%;object-fit:cover}
+.hero h1{font-size:34px;font-size:clamp(34px,9vw,46px);line-height:1.25;font-weight:800;letter-spacing:.5px;
+  background:linear-gradient(115deg,#fff 20%,#c4b5fd 45%,#7dd3fc 70%,#fff 90%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:rise .7s .25s both}
+.hero .name-line{margin-top:14px;font-size:16px;color:var(--ink2);animation:rise .7s .3s both}
+.hero .name-line b{color:#fff;font-weight:700}
+.cycle{margin-top:10px;font-size:14px;color:var(--ink3);animation:rise .7s .35s both}
+.cycle .word{display:inline-block;min-width:3em;color:var(--cyan);font-weight:700;
+  background:linear-gradient(120deg,#67e8f9,#a78bfa);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  transition:opacity .35s,transform .35s}
+.cycle .word.swap{opacity:0;transform:translateY(6px)}
+.hero-cta{display:flex;justify-content:center;flex-wrap:wrap;margin-top:30px;animation:rise .7s .42s both}
+.btn{display:inline-flex;align-items:center;padding:14px 26px;margin:6px;border-radius:999px;
+  font-size:15.5px;font-weight:700;text-decoration:none;transition:.25s;border:1px solid transparent;
+  touch-action:manipulation}
+.btn-primary{color:#fff;background:var(--grad);background-size:180% 180%;box-shadow:0 10px 30px rgba(96,165,250,.35);animation:shimmer 4s ease infinite}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(96,165,250,.45)}
+@keyframes shimmer{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.btn-ghost{color:var(--ink);background:var(--glass);border-color:var(--line);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.btn-ghost:hover{background:var(--glass2);transform:translateY(-2px)}
+/* 漂浮信息卡 */
+.float-chip{position:absolute;z-index:2;display:flex;align-items:center;
+  padding:10px 14px;border-radius:16px;font-size:12.5px;color:var(--ink2);
+  background:rgba(14,14,32,.62);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  border:1px solid var(--line);
+  box-shadow:0 12px 32px rgba(0,0,0,.4);animation:floaty 6s ease-in-out infinite alternate}
+.float-chip .fc-ic{margin-right:8px}
+.fc-1{left:0;top:64px;animation-delay:.4s}
+.fc-2{right:0;top:170px;animation-delay:1.4s}
+.fc-3{left:6px;bottom:6px;animation-delay:2.2s}
+@keyframes floaty{from{transform:translateY(-6px)}to{transform:translateY(8px)}}
+@media (max-width:420px){.fc-2{display:none}}
+
+/* ---------- 通用小节 ---------- */
+section{padding:64px 0 8px}
+.sec-head{margin-bottom:30px}
+.eyebrow{display:inline-flex;align-items:center;font-size:12px;letter-spacing:.22em;font-weight:700;
+  background:linear-gradient(120deg,#a78bfa,#22d3ee);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  text-transform:uppercase}
+.eyebrow::before{content:"";width:22px;height:2px;border-radius:2px;background:var(--grad);margin-right:8px}
+.sec-head h2{font-size:24px;font-size:clamp(24px,6vw,30px);margin-top:10px;font-weight:800;letter-spacing:.3px}
+.sec-head p{margin-top:8px;color:var(--ink2);font-size:14.5px}
+
+/* ---------- 信任数据 ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);grid-gap:10px;gap:10px}
+.stat{padding:20px 8px;text-align:center;border-radius:var(--radius);
+  background:var(--glass);border:1px solid var(--line);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.stat .num{font-size:22px;font-size:clamp(22px,5vw,30px);font-weight:800;
+  background:var(--grad);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.stat .num .suffix{font-size:.55em;margin-left:1px}
+.stat .lbl{margin-top:6px;font-size:12px;color:var(--ink3)}
+@media (max-width:420px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+/* ---------- 精选房源 ---------- */
+.listing{margin-bottom:22px;border-radius:24px;overflow:hidden;
+  background:var(--glass);border:1px solid var(--line);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  transition:transform .3s,box-shadow .3s}
+.listing:hover{transform:translateY(-4px);box-shadow:0 20px 44px rgba(0,0,0,.45)}
+.photo{position:relative;padding-top:61.8%;overflow:hidden}
+/* 用 padding-top 撑起高度（兼容微信老内核，不依赖 aspect-ratio）*/
+.photo .emoji{position:absolute;top:0;left:0;width:100%;height:100%;
+  display:grid;place-items:center;font-size:64px;
+  filter:drop-shadow(0 8px 18px rgba(0,0,0,.5))}
+.p1{background:radial-gradient(120% 140% at 20% 10%,rgba(139,92,246,.55),transparent 60%),radial-gradient(100% 120% at 90% 100%,rgba(59,130,246,.5),transparent 55%),linear-gradient(150deg,#1b1440,#0d0d24)}
+.p2{background:radial-gradient(120% 140% at 85% 15%,rgba(34,211,238,.45),transparent 60%),radial-gradient(100% 120% at 10% 95%,rgba(16,185,129,.4),transparent 55%),linear-gradient(150deg,#0c2a33,#0d0d24)}
+.p3{background:radial-gradient(120% 140% at 15% 90%,rgba(244,114,182,.45),transparent 60%),radial-gradient(100% 120% at 90% 10%,rgba(139,92,246,.42),transparent 55%),linear-gradient(150deg,#331033,#0d0d24)}
+.p4{background:radial-gradient(120% 140% at 80% 80%,rgba(251,191,36,.38),transparent 60%),radial-gradient(100% 120% at 10% 10%,rgba(59,130,246,.45),transparent 55%),linear-gradient(150deg,#26200c,#0d0d24)}
+.photo .tag{position:absolute;top:12px;right:12px;padding:5px 11px;border-radius:999px;
+  font-size:11px;color:#fff;background:rgba(0,0,0,.42);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,.22)}
+.photo .addr{position:absolute;left:14px;bottom:12px;font-size:12.5px;color:rgba(255,255,255,.85);
+  text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.listing-body{padding:18px 20px 20px}
+.listing-title{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap}
+.listing-title h3{font-size:18px;font-weight:800;margin-bottom:6px}
+.tags{display:flex;flex-wrap:wrap;margin-top:10px}
+.tags span{font-size:11.5px;padding:4px 10px;margin:0 6px 6px 0;border-radius:999px;color:#c7d2fe;
+  background:rgba(139,92,246,.14);border:1px solid rgba(139,92,246,.3)}
+.listing-foot{display:flex;align-items:center;justify-content:space-between;margin-top:16px}
+.price{font-size:13px;color:var(--ink3)}
+.price b{font-size:26px;font-weight:800;background:var(--grad);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.mini-btn{font-size:13px;font-weight:600;color:#fff;text-decoration:none;padding:9px 18px;border-radius:999px;
+  background:linear-gradient(120deg,rgba(139,92,246,.85),rgba(59,130,246,.85));box-shadow:0 6px 18px rgba(99,102,241,.35);transition:.25s;
+  touch-action:manipulation}
+.mini-btn:hover{transform:translateY(-2px)}
+
+/* ---------- 服务 ---------- */
+.grid2{display:grid;grid-template-columns:1fr 1fr;grid-gap:14px;gap:14px}
+@media (max-width:400px){.grid2{grid-template-columns:1fr}}
+.svc{padding:20px 18px;border-radius:var(--radius);background:var(--glass);
+  border:1px solid var(--line);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:.25s}
+.svc:hover{background:var(--glass2);transform:translateY(-3px)}
+.svc .ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:22px;
+  background:linear-gradient(135deg,rgba(139,92,246,.28),rgba(34,211,238,.2));
+  border:1px solid rgba(167,139,250,.35);margin-bottom:14px}
+.svc h4{font-size:15.5px;font-weight:700;margin-bottom:6px}
+.svc p{font-size:12.8px;color:var(--ink2);line-height:1.6}
+
+/* ---------- 流程 ---------- */
+.steps{position:relative;display:flex;flex-direction:column}
+.steps::before{content:"";position:absolute;left:21px;top:10px;bottom:10px;width:2px;
+  background:linear-gradient(180deg,rgba(167,139,250,.6),rgba(34,211,238,.15))}
+.step{position:relative;display:flex;align-items:flex-start;margin-bottom:22px}
+.step:last-child{margin-bottom:0}
+.step .no{flex:none;width:44px;height:44px;margin-right:16px;border-radius:50%;display:grid;place-items:center;
+  font-weight:800;font-size:16px;color:#fff;background:var(--grad);
+  box-shadow:0 0 0 5px rgba(139,92,246,.14),0 8px 20px rgba(99,102,241,.4);z-index:1}
+.step .txt{padding-top:4px}
+.step h4{font-size:16px;font-weight:700}
+.step p{font-size:13px;color:var(--ink2);margin-top:4px}
+
+/* ---------- 评价 ---------- */
+.t-card{padding:20px;border-radius:var(--radius);background:var(--glass);border:1px solid var(--line);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);margin-bottom:14px;position:relative}
+.t-card .stars{color:#fbbf24;font-size:13px;letter-spacing:2px}
+.t-card p{margin:10px 0 12px;font-size:14px;color:var(--ink);line-height:1.7}
+.t-card .who{display:flex;align-items:center}
+.t-card .who .fa{width:32px;height:32px;margin-right:10px;border-radius:50%;display:grid;place-items:center;
+  font-size:14px;font-weight:700;color:#fff;background:var(--grad-warm)}
+.t-card .who .nm{font-size:13px;color:var(--ink3)}
+.t-card .who .nm b{display:block;color:var(--ink2);font-size:13.5px}
+
+/* ---------- FAQ ---------- */
+details{border-radius:16px;background:var(--glass);border:1px solid var(--line);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);margin-bottom:10px;overflow:hidden}
+summary{list-style:none;cursor:pointer;padding:16px 18px;font-size:14.5px;font-weight:600;
+  display:flex;justify-content:space-between;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary .arr{flex:none;width:22px;height:22px;margin-left:10px;border-radius:50%;display:grid;place-items:center;
+  color:var(--cyan);background:rgba(34,211,238,.12);transition:transform .3s;font-size:12px}
+details[open] summary .arr{transform:rotate(180deg)}
+details .a{padding:0 18px 16px;font-size:13.5px;color:var(--ink2);line-height:1.7}
+
+/* ---------- 联系区 ---------- */
+.contact-card{position:relative;border-radius:28px;padding:36px 24px 30px;text-align:center;
+  background:linear-gradient(rgba(14,14,34,.82),rgba(14,14,34,.82)) padding-box,
+  var(--grad) border-box;border:1.5px solid transparent;
+  box-shadow:0 24px 60px rgba(76,29,149,.35);overflow:hidden}
+.contact-card::before{content:"";position:absolute;top:-60%;left:-40%;right:-40%;bottom:-60%;z-index:0;
+  background:radial-gradient(40% 40% at 50% 0%,rgba(139,92,246,.3),transparent 70%);
+  animation:drift2 18s ease-in-out infinite alternate}
+.contact-card>*{position:relative;z-index:1}
+.contact-card h2{font-size:22px;font-size:clamp(22px,5.5vw,28px);font-weight:800}
+.contact-card .sub{margin-top:8px;font-size:13.5px;color:var(--ink2)}
+.qr{width:172px;height:172px;margin:24px auto 8px;border-radius:18px;background:#fff;padding:10px;
+  box-shadow:0 12px 30px rgba(0,0,0,.45);position:relative}
+.qr .qr-in{width:100%;height:100%;border-radius:10px;position:relative;
+  display:grid;place-items:center;color:rgba(20,20,40,.55);font-size:12.5px;font-weight:600;text-align:center}
+/* 占位：装饰性伪二维码，正式版删除 .qr-in 里的文字，改成 <img src="微信二维码.png" style="width:100%;height:100%;object-fit:cover"> */
+.qr .qr-in img{width:100%;height:100%;object-fit:cover;border-radius:10px}
+.qr .qr-in .qr-txt{position:relative;z-index:1}
+.qr .qr-in::before{content:"";position:absolute;top:0;left:0;right:0;bottom:0;opacity:.55;
+  background:
+    radial-gradient(circle at 20% 20%,#111 0 2.2px,transparent 2.3px),
+    radial-gradient(circle at 80% 20%,#111 0 2.2px,transparent 2.3px),
+    radial-gradient(circle at 20% 80%,#111 0 2.2px,transparent 2.3px),
+    repeating-linear-gradient(0deg,#111 0 2px,transparent 2px 7px),
+    repeating-linear-gradient(90deg,#111 0 2px,transparent 2px 7px);
+  background-size:36px 36px,36px 36px,36px 36px,7px 7px,7px 7px;
+  background-position:8px 8px,calc(100% - 8px) 8px,8px calc(100% - 8px),14px 14px,14px 14px;
+  -webkit-mask-image:radial-gradient(circle at 50% 50%,#000 30%,transparent 72%);
+  mask-image:radial-gradient(circle at 50% 50%,#000 30%,transparent 72%)}
+.qr .hint{margin-top:8px;font-size:12px;color:var(--ink3)}
+.row{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.row>*{margin:0 5px}
+.id-pill{display:inline-flex;align-items:center;padding:11px 18px;border-radius:999px;
+  background:rgba(255,255,255,.07);border:1px solid var(--line);font-size:14.5px;font-weight:600}
+.id-pill .w{color:var(--ink2);font-weight:400;margin-right:8px}
+.copy-btn,.call-btn{display:inline-flex;align-items:center;padding:11px 20px;border-radius:999px;
+  font-size:14px;font-weight:700;color:#fff;border:none;cursor:pointer;transition:.25s;
+  background:linear-gradient(120deg,#8b5cf6,#3b82f6);box-shadow:0 8px 22px rgba(99,102,241,.35);
+  touch-action:manipulation}
+.copy-btn:hover,.call-btn:hover{transform:translateY(-2px)}
+.call-btn{background:linear-gradient(120deg,#06b6d4,#3b82f6);text-decoration:none}
+.note{margin-top:18px;font-size:12.5px;color:var(--ink3)}
+#toast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%) translateY(20px);z-index:100;
+  padding:10px 22px;border-radius:999px;font-size:13.5px;color:#fff;
+  background:rgba(20,20,42,.92);border:1px solid var(--line);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  opacity:0;pointer-events:none;transition:.3s}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+footer{padding:34px 0 46px;text-align:center;font-size:12px;color:var(--ink3);line-height:2}
+footer .heart{color:#f472b6}
+
+/* ---------- 滚动出现 ---------- */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+
+/* ---------- 兼容性兜底 ---------- */
+/* 老内核不支持 flex gap 时的间距兜底 */
+@supports not (gap: 0px){
+  .chip b{margin-left:6px}
+  .copy-btn,.call-btn{letter-spacing:0}
+}
+/* 老内核不支持背景裁剪文字时，恢复可见文字色 */
+@supports not ((-webkit-background-clip:text) or (background-clip:text)){
+  .hero h1,.eyebrow,.stat .num,.cycle .word,.price b{background:none;color:#fff;-webkit-text-fill-color:initial}
+  .eyebrow{color:#a78bfa}
+  .stat .num{color:#a78bfa}
+  .cycle .word{color:#67e8f9}
+  .price b{color:#67e8f9}
+}
+/* 老内核不支持毛玻璃时，导航栏改用实色底，保证可读 */
+@supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
+  .nav{background:rgba(10,10,26,.95)}
+}
+/* 老内核不支持 mask 时，降低二维码装饰网格浓度 */
+@supports not ((-webkit-mask-image:none) or (mask-image:none)){
+  .qr .qr-in::before{opacity:.25}
+}
+
+/* 手机端性能优化：缩小极光模糊半径 */
+@media (max-width:600px){
+  .orb{filter:blur(60px);-webkit-filter:blur(60px)}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<div class="aurora"></div>
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
+
+<!-- 顶部导航 -->
+<nav class="nav">
+  <a class="brand" href="#top"><span class="dot"><span>陈</span></span>南京租房 · 陈宇</a>
+  <div class="nav-links">
+    <a href="#listings">房源</a>
+    <a href="#services" class="hide-sm">服务</a>
+    <a href="#reviews" class="hide-sm">评价</a>
+    <a href="#contact" style="color:#7dd3fc">联系</a>
+  </div>
+</nav>
+
+<main class="shell" id="top">
+
+  <!-- ================= 首屏 ================= -->
+  <header class="hero">
+    <div class="hero-badges">
+      <span class="chip"><span class="fc-ic">✅</span><b>真实房源</b></span>
+      <span class="chip"><span class="fc-ic">💰</span><b>收费透明</b></span>
+      <span class="chip"><span class="fc-ic">🚶</span><b>免费带看</b></span>
+    </div>
+
+    <!-- 占位：替换为朋友真实头像照片 -->
+    <div class="avatar"><div class="avatar-in">陈</div></div>
+
+    <h1>在南京<br>找到那个「家」</h1>
+
+    <!-- 占位：替换为朋友真实姓名与一句话定位 -->
+    <p class="name-line">你好，我是 <b>陈宇</b> · 南京租房顾问 · 从业 <b>6</b> 年</p>
+    <p class="cycle">正在帮你找 <span class="word" id="cycleWord">鼓楼</span> 的房源…</p>
+
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#contact">💬 加微信，免费找房</a>
+      <a class="btn btn-ghost" href="#listings">看精选房源 ↓</a>
+    </div>
+
+    <div class="float-chip fc-1"><span class="fc-ic">🏠</span>真实在租房源</div>
+    <div class="float-chip fc-2"><span class="fc-ic">👥</span>1200+ 租客的选择</div>
+    <div class="float-chip fc-3"><span class="fc-ic">📍</span>鼓楼 · 一室一厅 ¥2,800</div>
+  </header>
+
+  <!-- ================= 信任数据 ================= -->
+  <!-- 占位：数字请按朋友真实数据修改 -->
+  <section>
+    <div class="stats reveal">
+      <div class="stat"><div class="num"><span class="cnt" data-to="6">0</span><span class="suffix">年</span></div><div class="lbl">从业经验</div></div>
+      <div class="stat"><div class="num"><span class="cnt" data-to="1200">0</span><span class="suffix">+</span></div><div class="lbl">服务租客</div></div>
+      <div class="stat"><div class="num"><span class="cnt" data-to="8">0</span><span class="suffix">区</span></div><div class="lbl">覆盖区域</div></div>
+      <div class="stat"><div class="num"><span class="cnt" data-to="0">0</span><span class="suffix">差价</span></div><div class="lbl">服务承诺</div></div>
+    </div>
+  </section>
+
+  <!-- ================= 精选房源 ================= -->
+  <!-- 占位：替换为朋友手上的真实房源（照片把 .photo 背景改成图片即可） -->
+  <section id="listings">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Featured Listings</span>
+      <h2>精选房源</h2>
+      <p>每周更新 · 全部真实在租 · 价格透明</p>
+    </div>
+
+    <div class="listing reveal">
+      <!-- 占位：真实照片 → <div class="photo p1" style="background:url('房源1.jpg') center/cover"> -->
+      <div class="photo p1">
+        <span class="tag">实拍图 · 待替换</span>
+        <span class="emoji">🏠</span>
+        <span class="addr">📍 鼓楼区 · 湖南路附近</span>
+      </div>
+      <div class="listing-body">
+        <div class="listing-title"><h3>一室一厅 · 精装修</h3><span style="font-size:12.5px;color:var(--ink3)">45㎡ · 3/6层</span></div>
+        <div class="tags"><span>🚇 近1号线</span><span>🛋️ 家电齐全</span><span>📝 押一付一</span></div>
+        <div class="listing-foot">
+          <div class="price"><b>¥2,800</b> /月</div>
+          <a class="mini-btn" href="#contact">微信咨询</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="listing reveal">
+      <div class="photo p2">
+        <span class="tag">实拍图 · 待替换</span>
+        <span class="emoji">🛋️</span>
+        <span class="addr">📍 建邺区 · 河西万达旁</span>
+      </div>
+      <div class="listing-body">
+        <div class="listing-title"><h3>两室一厅 · 白领首选</h3><span style="font-size:12.5px;color:var(--ink3)">78㎡ · 中高楼层</span></div>
+        <div class="tags"><span>🚇 近2号线</span><span>💼 通勤便利</span><span>🌅 采光极佳</span></div>
+        <div class="listing-foot">
+          <div class="price"><b>¥4,500</b> /月</div>
+          <a class="mini-btn" href="#contact">微信咨询</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="listing reveal">
+      <div class="photo p3">
+        <span class="tag">实拍图 · 待替换</span>
+        <span class="emoji">🪟</span>
+        <span class="addr">📍 江宁区 · 大学城板块</span>
+      </div>
+      <div class="listing-body">
+        <div class="listing-title"><h3>单室套 · 拎包入住</h3><span style="font-size:12.5px;color:var(--ink3)">35㎡ · 独立厨卫</span></div>
+        <div class="tags"><span>🎓 学生友好</span><span>📆 可短租</span><span>🧺 含洗衣机</span></div>
+        <div class="listing-foot">
+          <div class="price"><b>¥1,800</b> /月</div>
+          <a class="mini-btn" href="#contact">微信咨询</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="listing reveal">
+      <div class="photo p4">
+        <span class="tag">实拍图 · 待替换</span>
+        <span class="emoji">🌇</span>
+        <span class="addr">📍 雨花台区 · 软件大道</span>
+      </div>
+      <div class="listing-body">
+        <div class="listing-title"><h3>两室两厅 · 近软件谷</h3><span style="font-size:12.5px;color:var(--ink3)">88㎡ · 电梯房</span></div>
+        <div class="tags"><span>💻 程序员聚集</span><span>🚇 近S3号线</span><span>🅿️ 好停车</span></div>
+        <div class="listing-foot">
+          <div class="price"><b>¥3,900</b> /月</div>
+          <a class="mini-btn" href="#contact">微信咨询</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 服务内容 ================= -->
+  <section id="services">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Services</span>
+      <h2>我能帮你做什么</h2>
+      <p>从找房到退租，一条龙服务</p>
+    </div>
+    <div class="grid2">
+      <div class="svc reveal"><div class="ic">🎯</div><h4>精准匹配</h4><p>微信说出需求，10 分钟内推送 3–5 套真实在租房源</p></div>
+      <div class="svc reveal"><div class="ic">🚶</div><h4>免费带看</h4><p>按路线集中安排，一次看多套，省时省力</p></div>
+      <div class="svc reveal"><div class="ic">📝</div><h4>合同把关</h4><p>逐条解读合同，租金、押金、维修责任写得明明白白</p></div>
+      <div class="svc reveal"><div class="ic">🔌</div><h4>过户代办</h4><p>水电气、宽带、物业交割全程代办，拎包即住</p></div>
+      <div class="svc reveal"><div class="ic">🛡️</div><h4>租后保障</h4><p>入住后有任何问题，微信随时响应</p></div>
+      <div class="svc reveal"><div class="ic">🤝</div><h4>退租协助</h4><p>陪同验房、协助押金退还，好聚好散</p></div>
+    </div>
+  </section>
+
+  <!-- ================= 服务流程 ================= -->
+  <section>
+    <div class="sec-head reveal">
+      <span class="eyebrow">Process</span>
+      <h2>四步，住进新家</h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><div class="no">01</div><div class="txt"><h4>微信沟通</h4><p>告诉我预算、区域和入住时间</p></div></div>
+      <div class="step reveal"><div class="no">02</div><div class="txt"><h4>精准匹配</h4><p>筛选真实在租房源，先视频看房</p></div></div>
+      <div class="step reveal"><div class="no">03</div><div class="txt"><h4>实地带看</h4><p>集中路线带看，对比后再决定</p></div></div>
+      <div class="step reveal"><div class="no">04</div><div class="txt"><h4>签约入住</h4><p>合同把关 + 全程代办，安心入住</p></div></div>
+    </div>
+  </section>
+
+  <!-- ================= 客户评价 ================= -->
+  <!-- 占位：替换为朋友的真实客户评价 -->
+  <section id="reviews">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Reviews</span>
+      <h2>他们这样说</h2>
+    </div>
+    <div class="t-card reveal">
+      <div class="stars">★★★★★</div>
+      <p>从看房到搬家只用了三天，合同帮我一条条把关，押金条款写得特别清楚，很放心。</p>
+      <div class="who"><span class="fa">张</span><span class="nm"><b>张同学</b>南京大学 · 研二</span></div>
+    </div>
+    <div class="t-card reveal">
+      <div class="stars">★★★★★</div>
+      <p>加微信半小时就发了 6 套真实房源，第二天看房直接定下来了，效率没得说。</p>
+      <div class="who"><span class="fa">刘</span><span class="nm"><b>刘先生</b>软件谷 · 工程师</span></div>
+    </div>
+    <div class="t-card reveal">
+      <div class="stars">★★★★★</div>
+      <p>退租的时候押金当天到账，全程帮着和房东沟通，下次租房还找他。</p>
+      <div class="who"><span class="fa">王</span><span class="nm"><b>王女士</b>鼓楼区 · 租客</span></div>
+    </div>
+  </section>
+
+  <!-- ================= 常见问题 ================= -->
+  <section>
+    <div class="sec-head reveal">
+      <span class="eyebrow">FAQ</span>
+      <h2>常见问题</h2>
+    </div>
+    <details class="reveal">
+      <summary>中介费怎么收？<span class="arr">▾</span></summary>
+      <div class="a">透明报价，成交后一次性收取（通常为半个月租金），签约前书面确认，无任何隐形费用。<!-- 占位：按实际收费政策修改 --></div>
+    </details>
+    <details class="reveal">
+      <summary>押金好退吗？<span class="arr">▾</span></summary>
+      <div class="a">签约时逐项写明押金退还条款，退租时陪同验房，正常损耗全额退还。</div>
+    </details>
+    <details class="reveal">
+      <summary>支持短租吗？<span class="arr">▾</span></summary>
+      <div class="a">部分房源支持 3 个月起租，加微信备注需求，我会优先筛选。</div>
+    </details>
+    <details class="reveal">
+      <summary>能开发票吗？<span class="arr">▾</span></summary>
+      <div class="a">可以协助对接房东或公司开具租房发票，具体加微信详聊。</div>
+    </details>
+  </section>
+
+  <!-- ================= 联系区 ================= -->
+  <section id="contact" style="padding-bottom:20px">
+    <div class="contact-card reveal">
+      <span class="eyebrow" style="justify-content:center">Contact</span>
+      <h2>扫码加微信，免费帮你找房</h2>
+      <p class="sub">不打扰式服务：先发房源，看中再约看</p>
+
+      <div class="qr">
+        <!-- 占位：替换为真实微信二维码图片 -->
+        <div class="qr-in"><span class="qr-txt">微信二维码<br>（待替换）</span></div>
+      </div>
+      <p class="hint">长按保存 → 微信扫一扫添加</p>
+
+      <div class="row">
+        <!-- 占位：替换为真实微信号 -->
+        <span class="id-pill"><span class="w">微信号</span>nj-zufang-chen</span>
+        <button class="copy-btn" id="copyBtn">📋 复制</button>
+      </div>
+      <div class="row">
+        <!-- 占位：替换为真实电话 -->
+        <span class="id-pill"><span class="w">电话</span>138-0000-0000</span>
+        <a class="call-btn" href="tel:13800000000">📞 一键拨打</a>
+      </div>
+
+      <p class="note">看房时间 9:00–21:00 · 全城免费带看 · 24 小时内必回复</p>
+    </div>
+  </section>
+
+  <footer>
+    <!-- 占位：正式上线前，删除下一行“占位”提示 -->
+    <p style="color:var(--ink3)">* 页面内容为占位示例，正式上线前请替换为真实信息</p>
+    陈宇 · 南京租房顾问 · 真实房源 · 收费透明<br>
+    用心帮每一位在南京打拼的人，找到那个家 <span class="heart">♥</span>
+  </footer>
+</main>
+
+<div id="toast">已复制微信号 ✅</div>
+
+<script>
+/* ---------- 滚动出现 ---------- */
+var io = new IntersectionObserver(function(es){
+  es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target);} });
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+
+/* ---------- 数字滚动 ---------- */
+var cio = new IntersectionObserver(function(es){
+  es.forEach(function(e){
+    if(!e.isIntersecting) return;
+    var el=e.target,to=+el.dataset.to,t0=performance.now(),dur=1400;
+    var tick=function(t){var p=Math.min((t-t0)/dur,1),ease=1-Math.pow(1-p,3);
+      el.textContent=Math.round(to*ease).toLocaleString();
+      if(p<1)requestAnimationFrame(tick);};
+    requestAnimationFrame(tick);cio.unobserve(el);
+  });
+},{threshold:.5});
+document.querySelectorAll('.cnt').forEach(function(el){cio.observe(el);});
+
+/* ---------- 区域轮播 ---------- */
+var words=['鼓楼','建邺','江宁','雨花台','栖霞','浦口'];
+var wi=0,cw=document.getElementById('cycleWord');
+setInterval(function(){cw.classList.add('swap');setTimeout(function(){wi=(wi+1)%words.length;cw.textContent=words[wi];cw.classList.remove('swap');},350);},2200);
+
+/* ---------- 复制微信号 ---------- */
+var toast=document.getElementById('toast'),toastTimer;
+function showToast(msg){toast.textContent=msg;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(function(){toast.classList.remove('show');},1800);}
+document.getElementById('copyBtn').addEventListener('click',function(){
+  var id='nj-zufang-chen'; /* 占位：与上方微信号保持一致 */
+  function fallback(){
+    var ta=document.createElement('textarea');ta.value=id;ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.focus();ta.select();
+    var done=false;
+    try{done=document.execCommand('copy');}catch(err){}
+    ta.remove();
+    showToast(done?'已复制微信号 ✅':'请手动复制：'+id);
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(id).then(function(){showToast('已复制微信号 ✅');},fallback);
+  }else{fallback();}
+});
+</script>
+</body>
+</html>
