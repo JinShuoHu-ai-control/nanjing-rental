@@ -243,7 +243,7 @@ button{font-family:inherit}
             <li>打开 <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a>（需登录 GitHub 账号）</li>
             <li>Token name 随便填，如 <code>rental-editor</code></li>
             <li>Expiration 选长一点（如 1 年），或 No expiration</li>
-            <li>Repository access → Only select repositories → 选 <b>nanjing-rental</b></li>
+            <li>Repository access → Only select repositories → 选 <b id="ghRepoName">nanjing-rental</b></li>
             <li>Permissions → Repository permissions → 找到 <b>Contents</b> → 设为 <b>Read and write</b></li>
             <li>点 Generate token，复制生成的令牌（github_pat_… 开头）</li>
             <li>粘贴到下面输入框并点「保存令牌」</li>
@@ -262,7 +262,7 @@ button{font-family:inherit}
         <h3>⬇️ 方式二：下载数据文件，手动上传（不需要令牌）</h3>
         <p>点「下载数据文件」得到 <code>site-data.js</code>，然后：</p>
         <ol>
-          <li>打开 GitHub 仓库 <a href="https://github.com/JinShuoHu-ai-control/nanjing-rental" target="_blank" rel="noopener">JinShuoHu-ai-control/nanjing-rental</a></li>
+          <li>打开 GitHub 仓库 <a id="ghRepoLink" href="https://github.com/JinShuoHu-ai-control/nanjing-rental" target="_blank" rel="noopener">JinShuoHu-ai-control/nanjing-rental</a></li>
           <li>点 <b>Add file → Upload files</b></li>
           <li>把下载的 <code>site-data.js</code> 拖进去（同名会覆盖）→ 点 <b>Commit changes</b></li>
           <li>约 1 分钟后网站自动更新</li>
@@ -301,7 +301,21 @@ button{font-family:inherit}
 
   var STORAGE_DRAFT = 'nr_editor_draft_v1';
   var STORAGE_TOKEN = 'nr_gh_token';
-  var GH = { owner: 'JinShuoHu-ai-control', repo: 'nanjing-rental', path: 'site-data.js', branch: 'main' };
+  var GH = (function () {
+    var host = window.location.hostname || '';
+    var path = window.location.pathname || '';
+    var owner = 'JinShuoHu-ai-control', repo = 'nanjing-rental';
+    if (host.indexOf('.github.io') !== -1) {
+      var o = host.slice(0, host.indexOf('.github.io'));
+      var parts = path.split('/').filter(Boolean);
+      if (o && parts.length) { owner = o; repo = parts[0]; }
+    }
+    var el = document.getElementById('ghRepoName');
+    if (el) el.textContent = repo;
+    var link = document.getElementById('ghRepoLink');
+    if (link) { link.textContent = owner + '/' + repo; link.href = 'https://github.com/' + owner + '/' + repo; }
+    return { owner: owner, repo: repo, path: 'site-data.js', branch: 'main' };
+  })();
 
   function $(id) { return document.getElementById(id); }
   function clone(o) { return JSON.parse(JSON.stringify(o)); }
