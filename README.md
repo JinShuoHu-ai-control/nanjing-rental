@@ -1,4 +1,4 @@
-# 南京租房 · 微信名片页 使用说明
+﻿# 南京租房 · 微信名片页 使用说明
 
 单文件网页（`index.html`），微信内可直接打开、分享。深色极光风格，手机端优先。
 打开方式：直接用浏览器打开 `index.html` 即可预览。
@@ -53,3 +53,12 @@
 - `nanjing-rental-promo.mp4` — 代码渲染的竖屏宣传视频（1080×1920）
 - `render_video.py` — 渲染脚本，朋友有了真实房源照片后：`python render_video.py --photos "1.jpg;2.jpg;3.jpg"`
 - `script.md` — 视频脚本、分镜与配音文案
+
+---
+
+## 当前线上预览地址（占位版）
+
+**https://jinshuohu-ai-control.github.io/nanjing-rental/**
+
+> 微信里**发这个链接**（不要发 html 文件），点开就是完整效果。
+> 替换成真实信息后，在仓库页面上传/提交新的 index.html 即可自动更新。
