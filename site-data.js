@@ -69,7 +69,7 @@ window.SITE_DATA = {
       "emoji": "🛋️",
       "photo": "",
       "photos": [],
-      "video": "media/v1798182146160-6178-1.mov"
+      "video": "media/v1798182146160-6178-1.mp4"
     },
     {
       "title": "单室套 · 拎包入住",
