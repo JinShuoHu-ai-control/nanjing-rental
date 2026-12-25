@@ -1,6 +1,6 @@
 /* 本文件由编辑器自动生成 —— 建议用 editor.html 修改内容，不要手改本文件 */
 window.SITE_DATA = {
-  "name": "陈宇",
+  "name": "胡",
   "role": "南京租房顾问",
   "years": 6,
   "avatar": "",
